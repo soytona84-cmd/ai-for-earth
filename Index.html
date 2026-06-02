@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI for Earth — Re: 080595</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Lato', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            cohere: {
+              clay: '#F9F6F0',
+              sand: '#FAF8F5',
+              dark: '#111111',
+              charcoal: '#1E1E1B',
+              coral: '#E06D53',
+              coralLight: '#F5E6E1',
+              sage: '#1B3B2B',
+              border: '#E4DFD5',
+              muted: '#7E7A72'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F9F6F0; /* Default Light (Cohere Clay) */
+      color: #111111;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    section {
+      scroll-margin-top: 5.5rem;
+    }
+
+    /* Cohere-style subtle grid background pattern */
+    .grid-bg {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(228, 223, 213, 0.4) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(228, 223, 213, 0.4) 1px, transparent 1px);
+    }
+    
+    .dark .grid-bg {
+      background-image: linear-gradient(to right, rgba(44, 44, 40, 0.3) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(44, 44, 40, 0.3) 1px, transparent 1px);
+    }
+
+    /* Custom transitions and overlays */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-link-active {
+      color: #E06D53 !important;
+      border-bottom: 1.5px solid #E06D53;
+    }
+
+    /* Hide default slider stylings slightly */
+    input[type="range"]::-webkit-slider-thumb {
+      background: #E06D53;
+      border-radius: 0px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#E06D53]/10 selection:text-[#E06D53] font-sans bg-cohere-clay text-cohere-charcoal dark:bg-cohere-dark dark:text-cohere-clay transition-colors duration-300">
+
+  <!-- NAVIGATION (Light by Default) -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#F9F6F0]/90 dark:bg-[#111111]/90 backdrop-blur-md border-b border-cohere-border dark:border-[#2C2C28] px-6 lg:px-12 py-4 flex items-center justify-between transition-all duration-300">
+    <a href="#" class="text-lg font-bold tracking-tight text-cohere-charcoal dark:text-cohere-clay hover:opacity-85 flex items-center gap-2">
+      <div class="w-2.5 h-2.5 rounded-full bg-cohere-coral"></div>
+      AI for Earth
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0">
+      <li><a href="#twin" data-i18n="nav_reality" class="nav-anchor text-xs font-semibold uppercase tracking-wider text-cohere-muted dark:text-gray-400 hover:text-cohere-coral dark:hover:text-cohere-coral transition-colors py-1">La Realidad</a></li>
+      <li><a href="#impact" data-i18n="nav_potential" class="nav-anchor text-xs font-semibold uppercase tracking-wider text-cohere-muted dark:text-gray-400 hover:text-cohere-coral dark:hover:text-cohere-coral transition-colors py-1">Potencial</a></li>
+      <li><a href="#cost" data-i18n="nav_cost" class="nav-anchor text-xs font-semibold uppercase tracking-wider text-cohere-muted dark:text-gray-400 hover:text-cohere-coral dark:hover:text-cohere-coral transition-colors py-1">El Costo</a></li>
+      <li><a href="#green" data-i18n="nav_solutions" class="nav-anchor text-xs font-semibold uppercase tracking-wider text-cohere-muted dark:text-gray-400 hover:text-cohere-coral dark:hover:text-cohere-coral transition-colors py-1">Soluciones</a></li>
+      <li><a href="#act" data-i18n="nav_act" class="nav-anchor text-xs font-semibold uppercase tracking-wider text-cohere-muted dark:text-gray-400 hover:text-cohere-coral dark:hover:text-cohere-coral transition-colors py-1">Actuar Ahora</a></li>
+    </ul>
+
+    <!-- Controls (Lang switcher, Theme toggle, CTA) -->
+    <div class="hidden md:flex items-center gap-4">
+      
+      <!-- Language Button Switcher -->
+      <button onclick="toggleLanguage()" class="flex items-center gap-1.5 border border-cohere-border dark:border-[#2C2C28] bg-cohere-sand dark:bg-cohere-charcoal text-xs font-bold px-3 py-1.5 hover:bg-cohere-coralLight dark:hover:bg-[#3D2621] text-cohere-charcoal dark:text-cohere-clay transition-colors">
+        <i data-lucide="languages" class="w-3.5 h-3.5 text-cohere-coral"></i>
+        <span id="current-lang-label">ES</span>
+      </button>
+
+      <!-- Theme Switcher Button (Moon icon by default for light mode) -->
+      <button onclick="toggleDarkMode()" class="p-2 border border-cohere-border dark:border-[#2C2C28] hover:bg-cohere-coralLight dark:hover:bg-[#3D2621] text-cohere-charcoal dark:text-cohere-clay transition-colors" aria-label="Toggle theme">
+        <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+      </button>
+
+      <a href="#calculator" data-i18n="nav_btn" class="border border-cohere-charcoal dark:border-cohere-clay hover:bg-cohere-charcoal hover:text-white dark:hover:bg-cohere-clay dark:hover:text-cohere-dark text-cohere-charcoal dark:text-cohere-clay text-xs font-bold uppercase tracking-wider py-2 px-4 transition-all duration-200">
+        Calculadora de Consultas
+      </a>
+    </div>
+
+    <!-- Mobile controllers container -->
+    <div class="flex items-center gap-2 md:hidden">
+      <button onclick="toggleLanguage()" class="flex items-center gap-1 border border-cohere-border dark:border-[#2C2C28] bg-[#FAF9F6] dark:bg-[#1E1E1B] text-[10px] font-bold px-2 py-1 text-cohere-charcoal dark:text-cohere-clay">
+        <span id="mobile-lang-label">ES</span>
+      </button>
+
+      <button onclick="toggleDarkMode()" class="p-1.5 border border-cohere-border dark:border-[#2C2C28] text-cohere-charcoal dark:text-cohere-clay">
+        <i id="mobile-theme-icon" data-lucide="moon" class="w-3.5 h-3.5"></i>
+      </button>
+
+      <button id="menu-btn" class="flex items-center text-cohere-charcoal dark:text-cohere-clay hover:text-cohere-coral focus:outline-none" aria-label="Toggle menu">
+        <i id="menu-icon" data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-menu" class="fixed inset-0 top-[56px] z-40 bg-cohere-clay dark:bg-[#111111] flex-col px-6 py-8 gap-5 hidden md:hidden border-t border-cohere-border dark:border-[#2C2C28] overflow-y-auto transition-colors duration-300">
+    <a href="#twin" data-i18n="nav_reality" class="mobile-nav-link text-base uppercase tracking-wider text-cohere-dark dark:text-[#FAF8F5] font-semibold border-b border-cohere-border dark:border-[#2C2C28] pb-3 flex items-center justify-between">
+      La Realidad <i data-lucide="arrow-right" class="w-4 h-4 text-cohere-coral"></i>
+    </a>
+    <a href="#impact" data-i18n="nav_potential" class="mobile-nav-link text-base uppercase tracking-wider text-cohere-dark dark:text-[#FAF8F5] font-semibold border-b border-cohere-border dark:border-[#2C2C28] pb-3 flex items-center justify-between">
+      Potencial <i data-lucide="arrow-right" class="w-4 h-4 text-cohere-coral"></i>
+    </a>
+    <a href="#cost" data-i18n="nav_cost" class="mobile-nav-link text-base uppercase tracking-wider text-cohere-dark dark:text-[#FAF8F5] font-semibold border-b border-cohere-border dark:border-[#2C2C28] pb-3 flex items-center justify-between">
+      El Costo <i data-lucide="arrow-right" class="w-4 h-4 text-cohere-coral"></i>
+    </a>
+    <a href="#green" data-i18n="nav_solutions" class="mobile-nav-link text-base uppercase tracking-wider text-cohere-dark dark:text-[#FAF8F5] font-semibold border-b border-cohere-border dark:border-[#2C2C28] pb-3 flex items-center justify-between">
+      Soluciones <i data-lucide="arrow-right" class="w-4 h-4 text-cohere-coral"></i>
+    </a>
+    <a href="#act" data-i18n="nav_act" class="mobile-nav-link text-base uppercase tracking-wider text-cohere-dark dark:text-[#FAF8F5] font-semibold border-b border-cohere-border dark:border-[#2C2C28] pb-3 flex items-center justify-between">
+      Actuar Ahora <i data-lucide="arrow-right" class="w-4 h-4 text-cohere-coral"></i>
+    </a>
+    <a href="#calculator" data-i18n="nav_btn" class="mobile-nav-link bg-cohere-charcoal text-white dark:bg-cohere-clay dark:text-cohere-dark text-center py-3 text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 mt-4">
+      <i data-lucide="calculator" class="w-4 h-4"></i> Calculadora de Impacto
+    </a>
+  </div>
+
+  <!-- HERO (Light by default) -->
+  <section class="min-h-screen relative flex flex-col items-center justify-center text-center px-6 py-28 md:py-36 overflow-hidden grid-bg">
+    
+    <!-- Abstract Cohere Blur Overlay -->
+    <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+      <div class="w-[500px] h-[500px] bg-[#E06D53]/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+      
+      <!-- Responsibility Pill -->
+      <span class="inline-flex items-center gap-2 px-3 py-1 bg-cohere-coralLight dark:bg-[#3D2621] text-[#C04D36] dark:text-[#E06D53] text-[10px] font-bold tracking-widest uppercase mb-6 rounded-sm">
+        <i data-lucide="globe-2" class="w-3.5 h-3.5 text-cohere-coral"></i>
+        <span data-i18n="hero_pill">Tecnología Responsable para un Planeta Vivo</span>
+      </span>
+
+      <h1 class="text-5xl md:text-8xl font-serif text-cohere-charcoal dark:text-cohere-clay tracking-tight leading-[1.05] mb-2 font-normal">
+        AI for <span class="italic text-cohere-coral">Earth</span>
+      </h1>
+
+      <!-- Stylized Verification Key Re: 080595 -->
+      <div class="inline-block border border-cohere-border dark:border-[#2C2C28] px-3 py-1 bg-cohere-sand dark:bg-[#1E1E1B] text-xs font-bold text-cohere-coral tracking-widest uppercase mb-8 shadow-xs">
+        Re: 080595
+      </div>
+
+      <p data-i18n="hero_sub" class="text-base md:text-lg text-cohere-muted dark:text-gray-300 max-w-2xl mx-auto leading-relaxed font-light mb-10">
+        Cada consulta de inteligencia artificial tiene un costo físico. Cada decisión algorítmica tiene una consecuencia ecológica. El cruce entre la IA y la sostenibilidad es el verdadero desafío del liderazgo moderno.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#twin" data-i18n="hero_cta_1" class="bg-cohere-charcoal dark:bg-cohere-clay hover:bg-cohere-coral dark:hover:bg-cohere-coral text-white dark:text-cohere-dark px-8 py-3.5 text-xs uppercase tracking-widest font-bold transition-all duration-200">
+          Explorar la Historia ↓
+        </a>
+        <a href="#act" data-i18n="hero_cta_2" class="bg-transparent hover:bg-cohere-sand dark:hover:bg-[#1E1E1B] border border-cohere-charcoal dark:border-cohere-clay text-cohere-charcoal dark:text-cohere-clay px-8 py-3.5 text-xs uppercase tracking-widest font-bold transition-all duration-200">
+          Plan de Acción Líder
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="mt-16 flex flex-col items-center gap-1.5 text-cohere-muted dark:text-gray-400">
+      <span data-i18n="scroll_continue" class="text-[9px] uppercase tracking-widest font-semibold">Scroll para continuar</span>
+      <div class="w-[1px] h-10 bg-cohere-border dark:bg-[#2C2C28]"></div>
+    </div>
+  </section>
+
+  <!-- TWIN FORCES -->
+  <section id="twin" class="bg-cohere-sand dark:bg-[#1E1E1B] py-24 px-6 lg:px-12 border-t border-b border-cohere-border dark:border-[#2C2C28] transition-colors duration-300">
+    <div class="max-w-5xl mx-auto">
+      <div class="reveal max-w-2xl">
+        <span class="text-cohere-coral uppercase tracking-widest text-[11px] font-bold block mb-3 flex items-center gap-1.5">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span data-i18n="twin_pill">Dos fuerzas. Una única realidad.</span>
+        </span>
+        <h2 data-i18n="twin_title" class="text-3xl md:text-5xl font-serif text-cohere-charcoal dark:text-cohere-clay leading-tight mb-4 font-normal">
+          La IA y la sostenibilidad no son agendas separadas.
+        </h2>
+        <p data-i18n="twin_body" class="text-cohere-muted dark:text-gray-300 leading-relaxed font-light text-base md:text-lg">
+          Son fuerzas gemelas que redefinen la forma en que operamos. La verdadera complejidad radica en cómo se cruzan estratégicamente y cómo administramos su coexistencia.
+        </p>
+      </div>
+
+      <!-- Grid Cards -->
+      <div class="grid md:grid-cols-2 gap-px bg-cohere-border dark:bg-[#2C2C28] mt-12 overflow-hidden border border-cohere-border dark:border-[#2C2C28] reveal">
+        
+        <!-- Card 1 -->
+        <div class="bg-cohere-clay dark:bg-[#111111] p-8 hover:bg-cohere-sand dark:hover:bg-[#1E1E1B] transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center mb-6">
+              <i data-lucide="leaf" class="w-5 h-5"></i>
+            </div>
+            <h3 data-i18n="twin_card1_title" class="text-xl font-serif text-cohere-charcoal dark:text-cohere-clay mb-3">IA para la Sostenibilidad</h3>
+            <p data-i18n="twin_card1_body" class="text-sm text-cohere-muted dark:text-gray-300 leading-relaxed font-light mb-6">
+              El uso proactivo y explícito de la inteligencia artificial para resolver desafíos ecológicos. Optimizar redes eléctricas, modelar riesgos climáticos, monitorear la biodiversidad en tiempo real y acelerar el descubrimiento de nuevos materiales libres de carbono.
+            </p>
+          </div>
+          <button onclick="openExplainerModal('restorative')" class="mt-4 flex items-center gap-1.5 text-xs font-bold text-cohere-coral uppercase tracking-wider hover:opacity-80 text-left transition-opacity">
+            <span data-i18n="twin_card1_tag">Sistemas de Restauración (Ver detalles)</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-cohere-clay dark:bg-[#111111] p-8 hover:bg-cohere-sand dark:hover:bg-[#1E1E1B] transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center mb-6">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 data-i18n="twin_card2_title" class="text-xl font-serif text-cohere-charcoal dark:text-cohere-clay mb-3">IA Sostenible</h3>
+            <p data-i18n="twin_card2_body" class="text-sm text-cohere-muted dark:text-gray-300 leading-relaxed font-light mb-6">
+              Diseñar y desplegar inteligencia reduciendo activamente su propia huella operativa. Implica optimizar algoritmos (Green AI), ubicar data centers en redes limpias, auditar proveedores por consumo de agua y garantizar un ciclo ético de hardware.
+            </p>
+          </div>
+          <button onclick="openExplainerModal('governance')" class="mt-4 flex items-center gap-1.5 text-xs font-bold text-cohere-coral uppercase tracking-wider hover:opacity-80 text-left transition-opacity">
+            <span data-i18n="twin_card2_tag">Gobernanza de Infraestructura (Ver detalles)</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="bg-cohere-clay dark:bg-[#111111] text-cohere-charcoal dark:text-cohere-clay py-24 px-6 lg:px-12 relative overflow-hidden border-b border-cohere-border dark:border-[#2C2C28] transition-colors duration-300">
+    <div class="max-w-5xl mx-auto relative z-10">
+      
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="text-cohere-coral uppercase tracking-widest text-[11px] font-bold block mb-3 flex items-center gap-1.5">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span data-i18n="stats_pill">Métricas Clave de la Industria</span>
+          </span>
+          <h2 data-i18n="stats_title" class="text-3xl md:text-5xl font-serif text-cohere-charcoal dark:text-cohere-clay leading-tight mb-4 font-normal">
+            La magnitud del consumo.
+          </h2>
+          <p data-i18n="stats_body" class="text-cohere-muted dark:text-gray-400 leading-relaxed font-light text-base">
+            El crecimiento masivo de servidores e inferencias de LLM desafía la infraestructura energética existente. Estos datos revelan la realidad detrás de la nube.
+          </p>
+        </div>
+
+        <!-- Dynamic Source Controls -->
+        <div class="bg-cohere-sand dark:bg-[#1E1E1B] border border-cohere-border dark:border-[#2C2C28] p-2 flex items-center gap-1 shrink-0 rounded-sm">
+          <span data-i18n="source_select_label" class="text-[9px] uppercase font-bold tracking-wider text-cohere-muted dark:text-gray-400 px-2">Evolución de Fuentes:</span>
+          <button onclick="setSourceDataset('2025')" id="source-btn-2025" class="px-2.5 py-1 text-[10px] font-bold uppercase transition-all bg-cohere-coral text-white">
+            Base 2025
+          </button>
+          <button onclick="setSourceDataset('2026')" id="source-btn-2026" class="px-2.5 py-1 text-[10px] font-bold uppercase transition-all text-cohere-muted hover:text-cohere-charcoal dark:text-gray-400 dark:hover:text-white">
+            Auditoría 2026
+          </button>
+        </div>
+      </div>
+
+      <!-- Live metrics mapped to database values -->
+      <div class="grid md:grid-cols-3 gap-8 mt-16 pt-12 border-t border-cohere-border dark:border-[#2C2C28] reveal">
+        <!-- Stat Item 1 -->
+        <div class="flex flex-col justify-between border-l border-cohere-border dark:border-[#2C2C28] pl-6">
+          <div>
+            <div class="text-5xl font-serif font-bold text-cohere-coral mb-3 transition-all duration-300" id="stat-num-1">165%</div>
+            <p data-i18n="stats_s1_tag" class="text-[10px] text-cohere-muted dark:text-gray-400 uppercase tracking-wider mb-2 font-bold">Aumento de Demanda Eléctrica</p>
+          </div>
+          <p data-i18n="stats_s1_body" class="text-sm text-[#4A4742] dark:text-gray-300 font-light leading-relaxed mb-4" id="stat-body-1">
+            Incremento estimado de la demanda de energía de los data centers para el año 2030, empujado por la adopción comercial de modelos de IA.
+          </p>
+          <span class="text-[9px] font-mono uppercase tracking-widest text-cohere-coral opacity-80" id="stat-source-1">Fuente: Goldman Sachs Insight, 2025</span>
+        </div>
+
+        <!-- Stat Item 2 -->
+        <div class="flex flex-col justify-between border-l border-cohere-border dark:border-[#2C2C28] pl-6">
+          <div>
+            <div class="text-5xl font-serif font-bold text-cohere-coral mb-3 transition-all duration-300" id="stat-num-2">27%</div>
+            <p data-i18n="stats_s2_tag" class="text-[10px] text-cohere-muted dark:text-gray-400 uppercase tracking-wider mb-2 font-bold">Suministro Renovable Actual</p>
+          </div>
+          <p data-i18n="stats_s2_body" class="text-sm text-[#4A4742] dark:text-gray-300 font-light leading-relaxed mb-4" id="stat-body-2">
+            Proporción global de data centers que actualmente operan de manera activa con fuentes de energía renovable certificadas.
+          </p>
+          <span class="text-[9px] font-mono uppercase tracking-widest text-cohere-coral opacity-80" id="stat-source-2">Fuente: Accenture Clean AI Guide, 2025</span>
+        </div>
+
+        <!-- Stat Item 3 -->
+        <div class="flex flex-col justify-between border-l border-cohere-border dark:border-[#2C2C28] pl-6">
+          <div>
+            <div class="text-5xl font-serif font-bold text-cohere-coral mb-3 transition-all duration-300" id="stat-num-3">10×</div>
+            <p data-i18n="stats_s3_tag" class="text-[10px] text-cohere-muted dark:text-gray-400 uppercase tracking-wider mb-2 font-bold">Intensidad de Consulta</p>
+          </div>
+          <p data-i18n="stats_s3_body" class="text-sm text-[#4A4742] dark:text-gray-300 font-light leading-relaxed mb-4" id="stat-body-3">
+            Relación de huella de carbono estimada de una sola consulta interactiva en un LLM de IA frente a una consulta de búsqueda tradicional.
+          </p>
+          <span class="text-[9px] font-mono uppercase tracking-widest text-cohere-coral opacity-80" id="stat-source-3">Fuente: Stanford AI Index Baseline Report</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- IMPACT AREAS -->
+  <section id="impact" class="bg-cohere-sand dark:bg-[#1E1E1B] py-24 px-6 lg:px-12 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto">
+      
+      <div class="reveal mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="text-cohere-coral uppercase tracking-widest text-[11px] font-bold block mb-3 flex items-center gap-1.5">
+            <i data-lucide="map" class="w-4 h-4"></i>
+            <span data-i18n="impact_pill">Áreas de Impacto Sostenible</span>
+          </span>
+          <h2 data-i18n="impact_title" class="text-3xl md:text-5xl font-serif text-cohere-charcoal dark:text-cohere-clay leading-tight mb-4 font-normal">
+            Campos donde la IA aporta progreso ambiental.
+          </h2>
+          <p data-i18n="impact_body" class="text-cohere-muted dark:text-gray-300 leading-relaxed font-light text-base">
+            Cuando la tecnología se orienta deliberadamente hacia la conservación de recursos, actúa como un acelerador estratégico para el cumplimiento de objetivos de gobernanza global.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-1 text-[11px] font-bold uppercase tracking-wider">
+          <button onclick="filterImpact('all')" id="filter-all" data-i18n="filter_all" class="filter-btn active-filter px-3 py-1.5 bg-cohere-coral text-white transition-all">Todos</button>
+          <button onclick="filterImpact('energy')" id="filter-energy" data-i18n="filter_energy" class="filter-btn px-3 py-1.5 bg-cohere-clay dark:bg-[#111111] text-cohere-charcoal dark:text-cohere-clay border border-cohere-border dark:border-[#2C2C28] hover:bg-cohere-coralLight dark:hover:bg-[#3D2621] transition-all">Energía &amp; Clima</button>
+          <button onclick="filterImpact('nature')" id="filter-nature" data-i18n="filter_nature" class="filter-btn px-3 py-1.5 bg-cohere-clay dark:bg-[#111111] text-cohere-charcoal dark:text-cohere-clay border border-cohere-border dark:border-[#2C2C28] hover:bg-cohere-coralLight dark:hover:bg-[#3D2621] transition-all">Naturaleza</button>
+          <button onclick="filterImpact('society')" id="filter-society" data-i18n="filter_society" class="filter-btn px-3 py-1.5 bg-cohere-clay dark:bg-[#111111] text-cohere-charcoal dark:text-cohere-clay border border-cohere-border dark:border-[#2C2C28] hover:bg-cohere-coralLight dark:hover:bg-[#3D2621] transition-all">Sociedad &amp; Ciencia</button>
+        </div>
+      </div>
+
+      <!-- Impact Grid items -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        
+        <!-- item 1 -->
+        <div class="impact-card bg-cohere-clay dark:bg-[#111111] p-6 border border-cohere-border dark:border-[#2C2C28] hover:border-cohere-coral dark:hover:border-cohere-coral transition-all" data-category="energy">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-cohere-muted dark:text-gray-400">01 — CLIMA / CLIMATE</span>
+            <i data-lucide="cloud-lightning" class="w-5 h-5 text-cohere-coral"></i>
+          </div>
+          <h3 data-i18n="card_i1_title" class="text-lg font-serif text-cohere-charcoal dark:text-cohere-clay mb-2">Predicción Climática Avanzada</h3>
+          <p data-i18n="card_i1_body" class="text-xs md:text-sm text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Sistemas neuronales analizan variables atmosféricas para anticipar anomalías y desastres severos hasta con 10 días de anticipación, permitiendo mitigar riesgos operativos de infraestructura.
+          </p>
+        </div>
+
+        <!-- item 2 -->
+        <div class="impact-card bg-cohere-clay dark:bg-[#111111] p-6 border border-cohere-border dark:border-[#2C2C28] hover:border-cohere-coral dark:hover:border-cohere-coral transition-all" data-category="energy">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-cohere-muted dark:text-gray-400">02 — GRID</span>
+            <i data-lucide="zap" class="w-5 h-5 text-cohere-coral"></i>
+          </div>
+          <h3 data-i18n="card_i2_title" class="text-lg font-serif text-cohere-charcoal dark:text-cohere-clay mb-2">Redes Eléctricas Inteligentes</h3>
+          <p data-i18n="card_i2_body" class="text-xs md:text-sm text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Algoritmos predictivos balancean en tiempo real la oferta cambiante de energías de origen eólico y solar, optimizando la distribución de la red y evitando el respaldo ineficiente de plantas fósiles.
+          </p>
+        </div>
+
+        <!-- item 3 -->
+        <div class="impact-card bg-cohere-clay dark:bg-[#111111] p-6 border border-cohere-border dark:border-[#2C2C28] hover:border-cohere-coral dark:hover:border-cohere-coral transition-all" data-category="nature">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-cohere-muted dark:text-gray-400">03 — AGRICULTURA / FOOD</span>
+            <i data-lucide="sprout" class="w-5 h-5 text-cohere-coral"></i>
+          </div>
+          <h3 data-i18n="card_i3_title" class="text-lg font-serif text-cohere-charcoal dark:text-cohere-clay mb-2">Agricultura de Precisión</h3>
+          <p data-i18n="card_i3_body" class="text-xs md:text-sm text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Drones de visión térmica y computación visual mapean la hidratación de cultivos planta por planta. Esto reduce drásticamente el desperdicio de agua y químicos para fertilizar, optimizando recursos.
+          </p>
+        </div>
+
+        <!-- item 4 -->
+        <div class="impact-card bg-cohere-clay dark:bg-[#111111] p-6 border border-cohere-border dark:border-[#2C2C28] hover:border-cohere-coral dark:hover:border-cohere-coral transition-all" data-category="nature">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-cohere-muted dark:text-gray-400">04 — NATURALEZA / NATURE</span>
+            <i data-lucide="trees" class="w-5 h-5 text-cohere-coral"></i>
+          </div>
+          <h3 data-i18n="card_i4_title" class="text-lg font-serif text-cohere-charcoal dark:text-cohere-clay mb-2">Monitoreo de Biodiversidad</h3>
+          <p data-i18n="card_i4_body" class="text-xs md:text-sm text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Sensores acústicos de bosques y selvas detectan en tiempo real la salud de biomas de difícil acceso. Filtran frecuencias de motosierras ilegales e incendios incipientes antes de que escalen.
+          </p>
+        </div>
+
+        <!-- item 5 -->
+        <div class="impact-card bg-cohere-clay dark:bg-[#111111] p-6 border border-cohere-border dark:border-[#2C2C28] hover:border-cohere-coral dark:hover:border-cohere-coral transition-all" data-category="society">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-cohere-muted dark:text-gray-400">05 — CIENCIA / SCIENCE</span>
+            <i data-lucide="flask-conical" class="w-5 h-5 text-cohere-coral"></i>
+          </div>
+          <h3 data-i18n="card_i5_title" class="text-lg font-serif text-cohere-charcoal dark:text-cohere-clay mb-2">Descubrimiento de Materiales</h3>
+          <p data-i18n="card_i5_body" class="text-xs md:text-sm text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Modelos de IA simulan y filtran millones de compuestos moleculares químicos para descubrir baterías de estado sólido y paneles solares más eficientes en días, acelerando la transición.
+          </p>
+        </div>
+
+        <!-- item 6 -->
+        <div class="impact-card bg-cohere-clay dark:bg-[#111111] p-6 border border-cohere-border dark:border-[#2C2C28] hover:border-cohere-coral dark:hover:border-cohere-coral transition-all" data-category="society">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-cohere-muted dark:text-gray-400">06 — SALUD / HEALTH</span>
+            <i data-lucide="heart-pulse" class="w-5 h-5 text-cohere-coral"></i>
+          </div>
+          <h3 data-i18n="card_i6_title" class="text-lg font-serif text-cohere-charcoal dark:text-cohere-clay mb-2">Equidad e Inclusión Digital</h3>
+          <p data-i18n="card_i6_body" class="text-xs md:text-sm text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Procesadores de visión artificial detectan patologías complejas directamente en clínicas remotas de bajos recursos, reduciendo la brecha de atención y democratizando diagnósticos de calidad.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- THE COST & FOOTPRINT CALCULATOR -->
+  <section id="cost" class="bg-cohere-clay dark:bg-[#111111] py-24 px-6 lg:px-12 border-t border-b border-cohere-border dark:border-[#2C2C28] transition-colors duration-300">
+    <div class="max-w-5xl mx-auto">
+      
+      <div class="reveal max-w-2xl">
+        <span class="text-cohere-coral uppercase tracking-widest text-[11px] font-bold block mb-3 flex items-center gap-1.5">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          <span data-i18n="cost_pill">La Realidad de la Carga Computacional</span>
+        </span>
+        <h2 data-i18n="cost_title" class="text-3xl md:text-5xl font-serif text-cohere-charcoal dark:text-cohere-clay leading-tight mb-4 font-normal">
+          Bajo la interfaz reside la infraestructura física.
+        </h2>
+        <p data-i18n="cost_body" class="text-cohere-muted dark:text-gray-300 leading-relaxed font-light text-base">
+          AI no vive en una nube inmaterial. Las inferencias recurrentes consumen megavatios, millones de litros de agua dulce para enfriar racks de silicio e imponen una huella de carbono oculta en el hardware.
+        </p>
+      </div>
+
+      <!-- Live Interactive calculator and explanations -->
+      <div class="grid lg:grid-cols-12 gap-8 mt-12 items-start" id="calculator">
+        
+        <!-- Left Interactive Column (Calculator) -->
+        <div class="lg:col-span-6 bg-cohere-sand dark:bg-[#1E1E1B] p-8 border border-cohere-border dark:border-[#2C2C28] flex flex-col justify-between reveal transition-colors duration-300">
+          <div>
+            <h3 data-i18n="calc_header" class="text-lg font-serif text-cohere-charcoal dark:text-cohere-clay mb-1 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-5 h-5 text-cohere-coral"></i>
+              Calculadora de Huella AI
+            </h3>
+            <p data-i18n="calc_sub" class="text-xs text-cohere-muted dark:text-gray-400 mb-6">Ajusta tus comportamientos diarios para calcular la huella ecológica mensual aproximada.</p>
+            
+            <!-- slider 1 -->
+            <div class="mb-6">
+              <div class="flex justify-between text-xs mb-2">
+                <span data-i18n="calc_s1_label" class="font-bold text-cohere-charcoal dark:text-cohere-clay uppercase tracking-wider text-[10px]">Consultas de Texto Diarias (LLM)</span>
+                <span class="font-bold text-cohere-coral" id="gpt-queries-val">15 / día</span>
+              </div>
+              <input type="range" id="gpt-queries" min="0" max="100" value="15" class="w-full h-1 bg-cohere-border dark:bg-[#2C2C28] rounded-none appearance-none cursor-pointer accent-cohere-coral" oninput="calculateFootprint()">
+              <div class="flex justify-between text-[10px] text-cohere-muted dark:text-gray-400 mt-1">
+                <span data-i18n="calc_zero">0 consultas</span>
+                <span data-i18n="calc_s1_max">100 consultas / día</span>
+              </div>
+            </div>
+
+            <!-- slider 2 -->
+            <div class="mb-6">
+              <div class="flex justify-between text-xs mb-2">
+                <span data-i18n="calc_s2_label" class="font-bold text-cohere-charcoal dark:text-cohere-clay uppercase tracking-wider text-[10px]">Imágenes de IA Diarias (Generación)</span>
+                <span class="font-bold text-cohere-coral" id="img-queries-val">3 / día</span>
+              </div>
+              <input type="range" id="img-queries" min="0" max="30" value="3" class="w-full h-1 bg-cohere-border dark:bg-[#2C2C28] rounded-none appearance-none cursor-pointer accent-cohere-coral" oninput="calculateFootprint()">
+              <div class="flex justify-between text-[10px] text-cohere-muted dark:text-gray-400 mt-1">
+                <span data-i18n="calc_zero_img">0 imágenes</span>
+                <span data-i18n="calc_s2_max">30 imágenes / día</span>
+              </div>
+            </div>
+
+            <!-- slider 3 -->
+            <div class="mb-6">
+              <span data-i18n="calc_grid_label" class="block text-xs font-bold text-cohere-charcoal dark:text-cohere-clay uppercase tracking-wider text-[10px] mb-2">Origen de la Red de Servidores</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setGridType('clean')" id="grid-clean" data-i18n="calc_clean" class="grid-btn border border-cohere-coral bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral text-xs py-2 font-bold uppercase tracking-wider transition-all">
+                  Red Limpia (Hidro/Solar)
+                </button>
+                <button onclick="setGridType('standard')" id="grid-standard" data-i18n="calc_standard" class="grid-btn border border-cohere-border dark:border-[#2C2C28] text-cohere-muted dark:text-cohere-dark text-xs py-2 font-bold uppercase tracking-wider transition-all">
+                  Red Estándar (Fósil)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- outputs inside calc -->
+          <div class="mt-4 pt-6 border-t border-cohere-border dark:border-[#2C2C28]">
+            <h4 data-i18n="calc_output_title" class="text-[10px] uppercase tracking-widest text-cohere-muted dark:text-gray-400 font-bold mb-4">Impacto Mensual Estimado</h4>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 bg-cohere-clay dark:bg-[#111111] border border-cohere-border dark:border-[#2C2C28]">
+                <div class="text-xl font-bold font-serif text-cohere-charcoal dark:text-cohere-clay" id="carbon-result">0.82 kg</div>
+                <div data-i18n="calc_co2" class="text-[9px] uppercase tracking-wider text-cohere-muted dark:text-gray-400 font-bold mt-1">Equivalente CO2</div>
+              </div>
+              <div class="p-4 bg-cohere-clay dark:bg-[#111111] border border-cohere-border dark:border-[#2C2C28]">
+                <div class="text-xl font-bold font-serif text-cohere-charcoal dark:text-cohere-clay" id="water-result">12.5 Litros</div>
+                <div data-i18n="calc_water" class="text-[9px] uppercase tracking-wider text-cohere-muted dark:text-gray-400 font-bold mt-1">Consumo de Agua</div>
+              </div>
+            </div>
+            
+            <div class="mt-4 p-3 bg-cohere-coralLight/30 dark:bg-[#3D2621]/30 border border-cohere-coral/10 text-xs text-cohere-coral leading-relaxed flex items-start gap-2">
+              <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+              <span id="footprint-equivalent">Equivale a hervir una tetera eléctrica aproximadamente 42 veces.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Cohere Clean Stats visual bar style & Explanations -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="bg-cohere-sand dark:bg-[#1E1E1B] p-6 border border-cohere-border dark:border-[#2C2C28]">
+            <h3 data-i18n="bars_title" class="text-xs uppercase tracking-widest text-cohere-charcoal dark:text-cohere-clay font-bold mb-4 flex items-center gap-1.5">
+              <i data-lucide="activity" class="w-4 h-4 text-cohere-coral"></i>
+              Intensidad de Recurso por Operación AI
+            </h3>
+            
+            <div class="space-y-4">
+              <!-- Item 1 -->
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span data-i18n="bar_1" class="text-cohere-charcoal dark:text-cohere-clay font-medium">Entrenamiento Computacional Inicial</span>
+                  <span class="font-bold text-cohere-coral" id="bar-val-1">Crítico (92%)</span>
+                </div>
+                <div class="w-full bg-cohere-border dark:bg-[#2C2C28] h-1.5 rounded-none overflow-hidden">
+                  <div class="bg-cohere-coral h-full rounded-none transition-all duration-1000" id="bar-fill-1" style="width: 92%;"></div>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span data-i18n="bar_2" class="text-cohere-charcoal dark:text-cohere-clay font-medium">Inferencia e Interacciones del Usuario</span>
+                  <span class="font-bold text-cohere-coral" id="bar-val-2">Extremo (85%)</span>
+                </div>
+                <div class="w-full bg-cohere-border dark:bg-[#2C2C28] h-1.5 rounded-none overflow-hidden">
+                  <div class="bg-cohere-coral h-full rounded-none transition-all duration-1000" id="bar-fill-2" style="width: 85%;"></div>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span data-i18n="bar_3" class="text-cohere-charcoal dark:text-cohere-clay font-medium">Enfriamiento por Evaporación (Agua Dulce)</span>
+                  <span class="font-bold text-cohere-coral" id="bar-val-3">Alto (70%)</span>
+                </div>
+                <div class="w-full bg-cohere-border dark:bg-[#2C2C28] h-1.5 rounded-none overflow-hidden">
+                  <div class="bg-cohere-coral h-full rounded-none transition-all duration-1000" id="bar-fill-3" style="width: 70%;"></div>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span data-i18n="bar_4" class="text-cohere-charcoal dark:text-cohere-clay font-medium">Ciclo de Hardware y Desechos Electrónicos</span>
+                  <span class="font-bold text-cohere-coral" id="bar-val-4">Significativo (62%)</span>
+                </div>
+                <div class="w-full bg-cohere-border dark:bg-[#2C2C28] h-1.5 rounded-none overflow-hidden">
+                  <div class="bg-cohere-coral h-full rounded-none transition-all duration-1000" id="bar-fill-4" style="width: 62%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Explanatory Resource Text Blocks (Pulled from the course document) -->
+            <div class="mt-6 pt-6 border-t border-cohere-border dark:border-[#2C2C28] space-y-4">
+              <h4 data-i18n="intensity_details_title" class="text-[10px] uppercase tracking-wider text-cohere-muted dark:text-gray-400 font-bold">¿Qué significan estas métricas de intensidad?</h4>
+              
+              <div class="grid grid-cols-1 gap-3 text-xs">
+                <div>
+                  <span data-i18n="desc_label_1" class="font-bold text-cohere-charcoal dark:text-cohere-clay block">Entrenamiento Computacional Inicial:</span>
+                  <p data-i18n="desc_body_1" class="text-cohere-muted dark:text-gray-300 font-light mt-0.5">Representa la energía para estructurar modelos base (foundation models). Puede tomar semanas consumiendo electricidad equivalente a miles de hogares.</p>
+                </div>
+                <div>
+                  <span data-i18n="desc_label_2" class="font-bold text-cohere-charcoal dark:text-cohere-clay block">Inferencia (Ejecución):</span>
+                  <p data-i18n="desc_body_2" class="text-cohere-muted dark:text-gray-300 font-light mt-0.5">Una sola consulta de LLM utiliza una fracción minúscula de energía, pero miles de millones de interacciones diarias escaladas en producción eclipsan rápidamente el coste de entrenamiento.</p>
+                </div>
+                <div>
+                  <span data-i18n="desc_label_3" class="font-bold text-cohere-charcoal dark:text-cohere-clay block">Enfriamiento por Evaporación (WUE):</span>
+                  <p data-i18n="desc_body_3" class="text-cohere-muted dark:text-gray-300 font-light mt-0.5">Los data centers dependen de evaporar agua dulce para regular la temperatura. En regiones con sequías o alto estrés hídrico, compite con necesidades agrícolas o de consumo hídrico de comunidades.</p>
+                </div>
+                <div>
+                  <span data-i18n="desc_label_4" class="font-bold text-cohere-charcoal dark:text-cohere-clay block">Ciclo de Hardware (Embodied Carbon):</span>
+                  <p data-i18n="desc_body_4" class="text-cohere-muted dark:text-gray-300 font-light mt-0.5">El carbono incorporado derivado de la minería de tierras raras, procesamiento químico en microchips de silicio y la obsolescencia que exige recambio constante del hardware cada 3-5 años.</p>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-cohere-border dark:border-[#2C2C28] text-left">
+                <span data-i18n="intensity_source_label" class="text-[9px] uppercase font-bold tracking-widest text-cohere-coral">Fuente de datos de intensidad:</span>
+                <span class="text-[9px] font-mono text-cohere-muted dark:text-gray-400" id="intensity-source-tag">Carbon-Aware Compute Metrics Database (2025 Standard)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 bg-cohere-sand dark:bg-[#1E1E1B] border border-cohere-border dark:border-[#2C2C28]">
+              <h4 data-i18n="insight_1_title" class="text-sm font-bold mb-2 text-cohere-charcoal dark:text-cohere-clay">La paradoja de Jevons</h4>
+              <p data-i18n="insight_1_body" class="text-xs text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+                A medida que los chips se vuelven más eficientes, los costos marginales de consulta bajan. Esto impulsa una demanda tan expansiva que multiplica el consumo neto agregado de energía.
+              </p>
+            </div>
+            <div class="p-5 bg-cohere-sand dark:bg-[#1E1E1B] border border-cohere-border dark:border-[#2C2C28]">
+              <h4 data-i18n="insight_2_title" class="text-sm font-bold mb-2 text-cohere-charcoal dark:text-cohere-clay">Agua y Termodinámica</h4>
+              <p data-i18n="insight_2_body" class="text-xs text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+                En zonas de sequía o estrés hídrico, las demandas de evaporación de las granjas de servidores compiten directamente con las necesidades de comunidades locales y biomas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO / QUOTE -->
+  <section class="bg-[#111111] py-24 px-6 lg:px-12 text-center relative overflow-hidden transition-colors duration-300 border-b border-[#2C2C28] dark:border-[#E4DFD5]">
+    <div class="max-w-4xl mx-auto relative z-10">
+      <blockquote data-i18n="manifesto_text" class="text-xl md:text-3xl font-serif text-[#F9F6F0] leading-relaxed tracking-tight mb-8 font-light">
+        "No nos preguntamos si debemos involucrarnos con el ecosistema de IA y sostenibilidad. La pregunta clave es <span class="italic text-cohere-coral font-serif">cómo</span>, bajo qué límites, y con <span class="italic text-cohere-coral font-serif">qué nivel de responsabilidad humana</span> lo haremos."
+      </blockquote>
+      <p data-i18n="manifesto_attr" class="text-xs text-cohere-muted uppercase tracking-widest font-bold flex items-center justify-center gap-2">
+        <i data-lucide="bookmark" class="w-3.5 h-3.5 text-cohere-coral"></i>
+        — From Oxford Saïd Business School
+      </p>
+    </div>
+  </section>
+
+  <!-- GREEN AI PRINCIPLES -->
+  <section id="green" class="bg-cohere-sand dark:bg-[#1E1E1B] py-24 px-6 lg:px-12 border-b border-cohere-border dark:border-[#2C2C28] transition-colors duration-300">
+    <div class="max-w-5xl mx-auto">
+      
+      <div class="reveal max-w-2xl mb-12">
+        <span class="text-cohere-coral uppercase tracking-widest text-[11px] font-bold block mb-3 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span data-i18n="green_pill">Gobernanza de Cómputo Limpio</span>
+        </span>
+        <h2 data-i18n="green_title" class="text-3xl md:text-5xl font-serif text-cohere-charcoal dark:text-cohere-clay leading-tight mb-4 font-normal">
+          Green AI es lograr la excelencia con eficiencia.
+        </h2>
+        <p data-i18n="green_body" class="text-cohere-muted dark:text-gray-300 leading-relaxed font-light text-base">
+          Lograr la misma sofisticación e inteligencia a una fraction del costo ambiental. Cambiar el enfoque de fuerza bruta por optimización de recursos, hardware y geolocalización.
+        </p>
+      </div>
+
+      <!-- Principles Grid with cohere clean thin border look -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-cohere-border dark:bg-[#2C2C28] border border-cohere-border dark:border-[#2C2C28] reveal">
+        
+        <!-- P1 -->
+        <div class="bg-cohere-clay dark:bg-[#111111] p-8 hover:bg-cohere-sand dark:hover:bg-[#1E1E1B] transition-all">
+          <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center mb-6">
+            <i data-lucide="binary" class="w-5 h-5"></i>
+          </div>
+          <h3 data-i18n="p1_title" class="text-sm uppercase tracking-wider font-bold text-cohere-charcoal dark:text-cohere-clay mb-2">Modelos Parsimoniosos</h3>
+          <p data-i18n="p1_body" class="text-xs text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Entrenar arquitecturas más pequeñas y especializadas para tareas específicas en lugar de utilizar modelos masivos de lenguaje generalistas para resolver requerimientos sencillos.
+          </p>
+        </div>
+
+        <!-- P2 -->
+        <div class="bg-cohere-clay dark:bg-[#111111] p-8 hover:bg-cohere-sand dark:hover:bg-[#1E1E1B] transition-all">
+          <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center mb-6">
+            <i data-lucide="server" class="w-5 h-5"></i>
+          </div>
+          <h3 data-i18n="p2_title" class="text-sm uppercase tracking-wider font-bold text-cohere-charcoal dark:text-cohere-clay mb-2">Hardware Adaptado</h3>
+          <p data-i18n="p2_body" class="text-xs text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Emplear aceleradores de última generación diseñados para tensores (NPUs/TPUs) que disminuyen la disipación térmica operativa del procesamiento local y de nube.
+          </p>
+        </div>
+
+        <!-- P3 -->
+        <div class="bg-cohere-clay dark:bg-[#111111] p-8 hover:bg-cohere-sand dark:hover:bg-[#1E1E1B] transition-all">
+          <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center mb-6">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+          </div>
+          <h3 data-i18n="p3_title" class="text-sm uppercase tracking-wider font-bold text-cohere-charcoal dark:text-cohere-clay mb-2">Geolocalización de Carga</h3>
+          <p data-i18n="p3_body" class="text-xs text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Redireccionar de forma automática entrenamientos no urgentes a zonas geográficas servidas por fuentes de energía renovables constantes como la hidroeléctrica.
+          </p>
+        </div>
+
+        <!-- P4 -->
+        <div class="bg-cohere-clay dark:bg-[#111111] p-8 hover:bg-cohere-sand dark:hover:bg-[#1E1E1B] transition-all">
+          <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center mb-6">
+            <i data-lucide="network" class="w-5 h-5"></i>
+          </div>
+          <h3 data-i18n="p4_title" class="text-sm uppercase tracking-wider font-bold text-cohere-charcoal dark:text-cohere-clay mb-2">Compresión Algorítmica</h3>
+          <p data-i18n="p4_body" class="text-xs text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Implementar de forma generalizada procesos de destilación, poda y cuantización de redes neuronales redundantes para aligerar la ejecución de los pesos de cómputo.
+          </p>
+        </div>
+
+        <!-- P5 -->
+        <div class="bg-cohere-clay dark:bg-[#111111] p-8 hover:bg-cohere-sand dark:hover:bg-[#1E1E1B] transition-all">
+          <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center mb-6">
+            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+          </div>
+          <h3 data-i18n="p5_title" class="text-sm uppercase tracking-wider font-bold text-cohere-charcoal dark:text-cohere-clay mb-2">Métricas de Rendimiento</h3>
+          <p data-i18n="p5_body" class="text-xs text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Auditar proveedores mediante indicadores del ciclo de vida útil del hardware, consumo hídrico real (WUE) y eficiencia energética (PUE) en auditorías internas de gobernanza.
+          </p>
+        </div>
+
+        <!-- P6 -->
+        <div class="bg-cohere-clay dark:bg-[#111111] p-8 hover:bg-cohere-sand dark:hover:bg-[#1E1E1B] transition-all">
+          <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center mb-6">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h3 data-i18n="p6_title" class="text-sm uppercase tracking-wider font-bold text-cohere-charcoal dark:text-cohere-clay mb-2">Human-in-the-Loop</h3>
+          <p data-i18n="p6_body" class="text-xs text-cohere-muted dark:text-gray-300 leading-relaxed font-light">
+            Asignar responsabilidades claras a equipos interdisciplinarios encargados de supervisar los sesgos, la equidad del entrenamiento y la legitimidad social del modelo.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ACTION PLAN AND STRATEGIC PROPOSAL GENERATOR -->
+  <section id="act" class="bg-cohere-clay dark:bg-[#111111] py-24 px-6 lg:px-12 border-b border-cohere-border dark:border-[#2C2C28] transition-colors duration-300">
+    <div class="max-w-6xl mx-auto">
+      
+      <div class="reveal">
+        <span class="text-cohere-coral uppercase tracking-widest text-[11px] font-bold block mb-3 flex items-center gap-1.5">
+          <i data-lucide="check-square" class="w-4 h-4"></i>
+          <span data-i18n="act_pill">Estrategias y Compromisos Reales</span>
+        </span>
+        <h2 data-i18n="act_title" class="text-3xl md:text-5xl font-serif text-cohere-charcoal dark:text-cohere-clay leading-tight mb-4 font-normal">
+          Acciones para el Liderazgo Sostenible de la IA
+        </h2>
+        <p data-i18n="act_body" class="text-cohere-muted dark:text-gray-300 leading-relaxed font-light text-base max-w-3xl mb-12">
+          Selecciona las prácticas responsables que deseas incorporar en tu equipo. A partir de tus elecciones, nuestra herramienta compilará una propuesta estructurada para tu organización.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Checklist Categories Column (Left) -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          
+          <!-- Category 1 -->
+          <div class="bg-cohere-sand dark:bg-[#1E1E1B] border border-cohere-border dark:border-[#2C2C28] p-6 rounded-none transition-colors duration-300">
+            <h3 data-i18n="cat1_title" class="text-xs uppercase tracking-widest font-bold text-cohere-coral mb-4 flex items-center gap-2">
+              <i data-lucide="user" class="w-4 h-4"></i>
+              1. Hábitos Individuales y Consumo Intencional
+            </h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-ind-1" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Consultas a modelos especializados y parsimoniosos en lugar de usar LLMs gigantescos para clasificar o editar texto."
+                  data-roadmap-en="Queries to specialized, parsimonious models instead of using massive general-purpose LLMs for basic classification.">
+                <label for="act-ind-1" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat1_item1_bold">Consultas Eficientes:</strong> <span data-i18n="cat1_item1_body">Utilizar modelos compactos para tareas básicas de automatización de oficina en lugar de acudir a gigantes generalistas de gran huella.</span>
+                </label>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-ind-2" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Optimizar regeneraciones de IA; almacenar y reutilizar borradores de consultas de manera local para evitar consumos cíclicos en servidores."
+                  data-roadmap-en="Optimizing duplicate generation cycles; storing and reusing context blocks locally to avoid redundant model training.">
+                <label for="act-ind-2" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat1_item2_bold">Almacenamiento Local de Consultas:</strong> <span data-i18n="cat1_item2_body">Guardar el contexto y el historial de consultas de IA para evitar recálculos redundantes en la nube.</span>
+                </label>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-ind-3" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Fomentar campañas internas de alfabetización digital enfocadas en el coste termodinámico del cómputo oculto."
+                  data-roadmap-en="Promoting literacy campaigns addressing computational thermodynamics and the hidden carbon/water footprint of technology.">
+                <label for="act-ind-3" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat1_item3_bold">Formación en Consumo de IA:</strong> <span data-i18n="cat1_item3_body">Educar a los usuarios en que cada inferencia tiene un costo termodinámico, promoviendo el cómputo consciente.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="bg-cohere-sand dark:bg-[#1E1E1B] border border-cohere-border dark:border-[#2C2C28] p-6 rounded-none transition-colors duration-300">
+            <h3 data-i18n="cat2_title" class="text-xs uppercase tracking-widest font-bold text-cohere-coral mb-4 flex items-center gap-2">
+              <i data-lucide="terminal" class="w-4 h-4"></i>
+              2. Optimización para Equipos de Ingeniería Sistemas
+            </h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-tech-1" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Implementar políticas de calendarización de cargas conscientes de carbono (Carbon-Aware Computing), ejecutando entrenamientos pesados en picos de energía limpia de la red."
+                  data-roadmap-en="Executing high-compute carbon-aware tasks precisely at green supply peaks (wind, solar surplus) in regional grids.">
+                <label for="act-tech-1" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat2_item1_bold">Computación Consciente del Carbono:</strong> <span data-i18n="cat2_item1_body">Programar procesos batch de entrenamiento pesado solo cuando el grid local informe picos de producción solar o eólica.</span>
+                </label>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-tech-2" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Establecer geocercas en la infraestructura de servidores de nube, priorizando la ejecución de procesos de IA en zonas que operan activamente con hidroenergía."
+                  data-roadmap-en="Setting server geofencing boundaries, prioritizing execution environments loaded with regional hydro or nuclear energy.">
+                <label for="act-tech-2" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat2_item2_bold">Geocercas de Cómputo Limpio:</strong> <span data-i18n="cat2_item2_body">Mudar infraestructuras y contenedores de backend de IA a regiones con grids de baja emisión de carbono.</span>
+                </label>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-tech-3" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Exigir compresión algorítmica integral, implementando de forma mandataria procesos de poda, cuantización o destilación de pesos en modelos de producción."
+                  data-roadmap-en="Enforcing mandatory compression algorithmic methods (pruning, quantization, and distillation) over all edge deployments.">
+                <label for="act-tech-3" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat2_item3_bold">Estándares de Compresión:</strong> <span data-i18n="cat2_item3_body">Exigir procesos de compresión en todos los endpoints e interfaces de inferencias para reducir transferencias.</span>
+                </label>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-tech-4" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Auditar y filtrar proveedores de infraestructura analizando con rigor métricas de eficiencia energética e hídrica (PUE y WUE)."
+                  data-roadmap-en="Auditing digital vendors directly using Power Usage Effectiveness (PUE) and Water Usage Effectiveness (WUE) metrics.">
+                <label for="act-tech-4" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat2_item4_bold">Auditoría Ambiental de Servidores:</strong> <span data-i18n="cat2_item4_body">Exigir a los proveedores métricas auditadas de efectividad energética (PUE) e hídrica (WUE).</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="bg-cohere-sand dark:bg-[#1E1E1B] border border-cohere-border dark:border-[#2C2C28] p-6 rounded-none transition-colors duration-300">
+            <h3 data-i18n="cat3_title" class="text-xs uppercase tracking-widest font-bold text-cohere-coral mb-4 flex items-center gap-2">
+              <i data-lucide="shield" class="w-4 h-4"></i>
+              3. Gobernanza, Ética y Responsabilidad Organizacional
+            </h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-gov-1" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Conducir de manera rigurosa evaluaciones de impacto ético y ecológico antes de desplegar cualquier arquitectura a gran escala en producción."
+                  data-roadmap-en="Performing rigorous impact analyses of algorithmic ethics and resource metrics before launching production systems.">
+                <label for="act-gov-1" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat3_item1_bold">Evaluaciones de Impacto Previas:</strong> <span data-i18n="cat3_item1_body">Generar dictámenes interdisciplinarios que evalúen el impacto de IA de alto riesgo antes de su salida a producción.</span>
+                </label>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-gov-2" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Ejecutar auditorías periódicas a modelos discriminatorios o sesgados para garantizar la equidad y representatividad de datos de entrenamiento en la toma de decisiones."
+                  data-roadmap-en="Executing periodic audits targeting bias or mathematical discrimination trends within enterprise decision systems.">
+                <label for="act-gov-2" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat3_item2_bold">Auditorías Contra Sesgos:</strong> <span data-i18n="cat3_item2_body">Implementar métricas estadísticas de representatividad para eliminar la reproducción automatizada de prejuicios históricos.</span>
+                </label>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-gov-3" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Garantizar condiciones laborales éticas y equitativas en toda la cadena de valor digital, vigilando especialmente los servicios de etiquetado de datos."
+                  data-roadmap-en="Securing fair wages, mental safety measures, and transparent sourcing across the complete data labelling ecosystem.">
+                <label for="act-gov-3" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat3_item3_bold">Sourcing Digital Ético:</strong> <span data-i18n="cat3_item3_body">Monitorear y auditar la salud psicológica y compensación justa para los profesionales humanos que procesan, filtran y moderan datasets.</span>
+                </label>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="act-gov-4" class="custom-checkbox mt-1 accent-cohere-coral h-4 w-4" onchange="updateActionRoadmap()" 
+                  data-roadmap-es="Estructurar esquemas obligatorios de supervisión humana (Human-in-the-Loop o Human-on-the-Loop) para resguardar la autonomía de decisiones de gran alcance social."
+                  data-roadmap-en="Designing rigid Human-in-the-Loop (HITL) structures to audit complex decision endpoints addressing high social scope.">
+                <label for="act-gov-4" class="text-xs md:text-sm text-cohere-charcoal dark:text-cohere-clay cursor-pointer font-light">
+                  <strong data-i18n="cat3_item4_bold">Mapeo de Supervisión Humana:</strong> <span data-i18n="cat3_item4_body">Impedir que decisiones críticas y de alto impacto recaigan exclusivamente en automatizaciones desatendidas.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Proposal Generator output (Cohere aesthetic) -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          
+          <div class="bg-cohere-sand dark:bg-[#1E1E1B] border border-cohere-border dark:border-[#2C2C28] p-6 flex flex-col justify-between min-h-[350px] transition-colors duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h4 data-i18n="prop_title" class="font-serif font-bold text-lg text-cohere-charcoal dark:text-cohere-clay flex items-center gap-1.5">
+                  <i data-lucide="file-text" class="w-5 h-5 text-cohere-coral"></i>
+                  Generador de Propuesta
+                </h4>
+                <span id="selections-badge" class="text-[10px] bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral px-2 py-0.5 rounded-none font-bold uppercase tracking-wider">
+                  0 seleccionados
+                </span>
+              </div>
+              <p data-i18n="prop_desc" class="text-xs text-cohere-muted dark:text-gray-400 mb-4">Marca las acciones estratégicas de la izquierda para compilar en tiempo real un borrador formal de propuesta estratégica.</p>
+              
+              <div id="proposal-output" class="bg-cohere-clay dark:bg-[#111111] border border-cohere-border dark:border-[#2C2C28] p-4 text-[11px] font-mono text-cohere-charcoal dark:text-cohere-clay leading-relaxed h-[200px] overflow-y-auto whitespace-pre-wrap">
+Selecciona las acciones correspondientes a tus objetivos organizacionales para estructurar de manera automatizada tu borrador de propuesta.
+              </div>
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-cohere-border dark:border-[#2C2C28]">
+              <button onclick="copyActionProposal()" id="copy-proposal-btn" data-i18n="prop_btn" class="w-full bg-cohere-charcoal hover:bg-cohere-coral text-white dark:bg-cohere-clay dark:text-cohere-dark dark:hover:bg-cohere-coral dark:hover:text-white text-xs py-3 rounded-none uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2">
+                <i data-lucide="clipboard" class="w-4 h-4"></i>
+                Copiar Borrador de Propuesta
+              </button>
+            </div>
+          </div>
+
+          <!-- Professional Creator Card: Tona Castaneda -->
+          <div class="bg-cohere-sand dark:bg-[#1E1E1B] border border-cohere-border dark:border-[#2C2C28] p-6 transition-colors duration-300">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-11 h-11 bg-cohere-coral text-white rounded-full flex items-center justify-center shadow-xs">
+                <i data-lucide="user-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-serif font-bold text-base text-cohere-charcoal dark:text-cohere-clay leading-tight">Tona Castaneda</h4>
+                <p data-i18n="tona_role" class="text-[9px] text-cohere-coral tracking-wider uppercase font-bold">Project Portfolio Analyst & User Experience Designer</p>
+              </div>
+            </div>
+            <p id="tona-bio-text" class="text-xs text-cohere-muted dark:text-gray-300 leading-relaxed mb-4">
+              Analista estratégico de portafolio de proyectos y diseñador de UX con experiencia en optimización de flujos de trabajo y plataformas digitales. Enfocado en la intersección de análisis impulsado por IA, gobernanza de proyectos y diseño centrado en el humano para transformar datos complejos en sistemas intuitivos. Viajero por pasión. Conectar en LinkedIn.
+            </p>
+            <a href="https://www.linkedin.com/in/tona-castaneda" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 border border-cohere-border dark:border-[#2C2C28] hover:bg-cohere-charcoal dark:hover:bg-cohere-clay hover:text-white dark:hover:text-cohere-dark text-cohere-charcoal dark:text-cohere-clay text-xs font-bold uppercase tracking-wider transition-all">
+              <i data-lucide="linkedin" class="w-4 h-4 text-cohere-coral"></i>
+              <span data-i18n="tona_btn">Conectar en LinkedIn</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-cohere-sand dark:bg-[#111111] border-t border-cohere-border dark:border-[#2C2C28] px-6 lg:px-12 py-12 flex flex-col md:flex-row items-center justify-between gap-6 transition-colors duration-300">
+    <div class="flex items-center gap-2">
+      <div class="w-2.5 h-2.5 rounded-full bg-cohere-coral"></div>
+      <span class="font-bold text-cohere-charcoal dark:text-cohere-clay text-sm tracking-wider uppercase">AI for Earth</span>
+    </div>
+
+    <div class="flex flex-col items-center md:items-end gap-2">
+      <p class="text-[11px] text-cohere-muted dark:text-gray-400 text-center md:text-right max-w-lg leading-relaxed">
+        Created by <a href="https://www.linkedin.com/in/tona-castaneda" target="_blank" rel="noopener" class="text-cohere-charcoal dark:text-cohere-clay font-bold underline hover:text-cohere-coral">Tona Castaneda</a> 2026. <span id="footer-disc-text">Contenido compilado para fines educativos para promover la cultura de IA sostenible y el consumo responsable de recursos.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- DYNAMIC MODAL SYSTEM (TWIN FORCES DETAIL WINDOWS) -->
+  <div id="explainer-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs hidden">
+    <div class="bg-cohere-sand dark:bg-[#1E1E1B] border border-cohere-border dark:border-[#2C2C28] max-w-2xl w-full p-8 relative shadow-2xl overflow-y-auto max-h-[85vh]">
+      <!-- Close Button -->
+      <button onclick="closeExplainerModal()" class="absolute top-4 right-4 text-cohere-muted dark:text-gray-400 hover:text-cohere-charcoal dark:hover:text-white transition-colors" aria-label="Close modal">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <!-- Dynamic Content Area -->
+      <div id="modal-body-content" class="space-y-6">
+        <!-- Will be filled dynamically by JavaScript -->
+      </div>
+      
+      <div class="mt-8 pt-6 border-t border-cohere-border dark:border-[#2C2C28] flex justify-end">
+        <button onclick="closeExplainerModal()" data-i18n="modal_close_btn" class="bg-cohere-coral hover:bg-[#D57E6A] text-white px-5 py-2 text-xs font-bold uppercase tracking-wider transition-colors">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // Global Datasets Mapping for Source updates (2025 Standard vs 2026 Real-time Audit)
+    const metricsData = {
+      2025: {
+        num1: "165%",
+        body1: "Incremento estimado de la demanda de energía de los data centers para el año 2030, empujado por la adopción comercial de modelos de IA.",
+        body1_en: "Estimated increase in data center power demand by the year 2030, driven heavily by mainstream LLM business deployments.",
+        source1: "Fuente: Goldman Sachs Insight, 2025",
+        source1_en: "Source: Goldman Sachs Insight, 2025",
+
+        num2: "27%",
+        body2: "Proporción global de data centers que actualmente operan de manera activa con fuentes de energía renovable certificadas.",
+        body2_en: "Estimated share of global hosting clusters operating on clean, certified renewable solar or hydroelectric grids.",
+        source2: "Fuente: Accenture Clean AI Guide, 2025",
+        source2_en: "Source: Accenture Clean AI Guide, 2025",
+
+        num3: "10×",
+        body3: "Relación de huella de carbono estimada de una sola consulta interactiva en un LLM de IA frente a una consulta de búsqueda tradicional.",
+        body3_en: "The carbon footprint intensity multiplier of a single query submitted to an interactive LLM compared to a legacy search query.",
+        source3: "Fuente: Stanford AI Index Baseline Report",
+        source3_en: "Source: Stanford AI Index Baseline Report",
+
+        intensitySource: "Base de Datos de Métricas de Cómputo Consciente (Estándar 2025)",
+        intensitySource_en: "Carbon-Aware Compute Metrics Database (2025 Standard)",
+        intensityBars: {
+          val1: "Crítico (92%)", val1_en: "Critical (92%)", fill1: "92%",
+          val2: "Extremo (85%)", val2_en: "Extreme (85%)", fill2: "85%",
+          val3: "Alto (70%)", val3_en: "High (70%)", fill3: "70%",
+          val4: "Significativo (62%)", val4_en: "Significant (62%)", fill4: "62%"
+        }
+      },
+      2026: {
+        num1: "180%",
+        body1: "Incremento revisado al alza en la demanda energética global por la expansión imprevista de infraestructuras de supercomputadoras de IA y modelos agenticos.",
+        body1_en: "Revised upwards expansion forecast for global computing grids due to unexpected acceleration of Agentic AI and edge pipelines.",
+        source1: "Fuente: IEA Data Center Monitor, Enero 2026",
+        source1_en: "Source: IEA Data Center Monitor, January 2026",
+
+        num2: "34%",
+        body2: "Suministro real verificado tras las exigencias regulatorias europeas de compra exclusiva de energía verde directa y auditorías.",
+        body2_en: "Verified clean supply metrics in hosting nodes after active deployment of strict European renewable purchase legislation.",
+        source2: "Fuente: Global Clean Energy Compliance Audit, 2026",
+        source2_en: "Source: Global Clean Energy Compliance Audit, 2026",
+
+        num3: "12×",
+        body3: "Intensidad escalada debido a la retroalimentación de consultas con modelos multimodales complejos que generan audios y videos interactivos en vivo.",
+        body3_en: "Calculated greenhouse intensity multiplier adjusted for complex real-time multimodal search, voice synthesis and frame render pipelines.",
+        source3: "Fuente: Stanford AI Index (Edición Actualizada 2026)",
+        source3_en: "Source: Stanford AI Index (Updated 2026 Edition)",
+
+        intensitySource: "Consorcio Global de Cómputo Verde (Auditoría en Vivo 2026)",
+        intensitySource_en: "Global Green Computing Consortium (Live Audit 2026)",
+        intensityBars: {
+          val1: "Crítico (95%)", val1_en: "Critical (95%)", fill1: "95%",
+          val2: "Crítico (91%)", val2_en: "Critical (91%)", fill2: "91%",
+          val3: "Extremo (78%)", val3_en: "Extreme (78%)", fill3: "78%",
+          val4: "Alto (68%)", val4_en: "High (68%)", fill4: "68%"
+        }
+      }
+    };
+
+    // i18n Translation Dictionary (Bilinguality Matrix)
+    const translations = {
+      es: {
+        nav_reality: "La Realidad",
+        nav_potential: "Potencial",
+        nav_cost: "El Costo",
+        nav_solutions: "Soluciones",
+        nav_act: "Actuar Ahora",
+        nav_btn: "Calculadora de Consultas",
+        hero_pill: "Tecnología Responsable para un Planeta Vivo",
+        hero_sub: "Cada consulta de inteligencia artificial tiene un costo físico. Cada decisión algorítmica tiene una consecuencia ecológica. El cruce entre la IA y la sostenibilidad es el verdadero desafío del liderazgo moderno.",
+        hero_cta_1: "Explorar la Historia ↓",
+        hero_cta_2: "Plan de Acción Líder",
+        scroll_continue: "Scroll para continuar",
+        
+        twin_pill: "Dos fuerzas. Una única realidad.",
+        twin_title: "La IA y la sostenibilidad no son agendas separadas.",
+        twin_body: "Son fuerzas gemelas que redefinen la forma en que operamos. La verdadera complejidad radica en cómo se cruzan estratégicamente y cómo administramos su coexistencia.",
+        twin_card1_title: "IA para la Sostenibilidad",
+        twin_card1_body: "El uso proactivo y explícito de la inteligencia artificial para resolver desafíos ecológicos. Optimizar redes eléctricas, modelar riesgos climáticos, monitorear la biodiversidad en tiempo real y acelerar el descubrimiento de nuevos materiales libres de carbono.",
+        twin_card1_tag: "Sistemas de Restauración (Ver detalles)",
+        twin_card2_title: "IA Sostenible",
+        twin_card2_body: "Diseñar y desplegar inteligencia reduciendo activamente su propia huella operativa. Implica optimizar algoritmos (Green AI), ubicar data centers en redes limpias, auditar proveedores por consumo de agua y garantizar un ciclo ético de hardware.",
+        twin_card2_tag: "Gobernanza de Infraestructura (Ver detalles)",
+
+        source_select_label: "Evolución de Fuentes:",
+        stats_pill: "Métricas Clave de la Industria",
+        stats_title: "La magnitud del consumo.",
+        stats_body: "El crecimiento masivo de servidores e inferencias de LLM desafía la infraestructura energética existente. Estos datos revelan la realidad detrás de la nube.",
+        stats_s1_tag: "Aumento de Demanda Eléctrica",
+        stats_s2_tag: "Suministro Renovable Actual",
+        stats_s3_tag: "Intensidad de Consulta",
+
+        impact_pill: "Áreas de Impacto Sostenible",
+        impact_title: "Campos donde la IA aporta progreso ambiental.",
+        impact_body: "Cuando la tecnología se orienta deliberadamente hacia la conservación de recursos, actúa como un acelerador estratégico para el cumplimiento de objetivos de gobernanza global.",
+        filter_all: "Todos",
+        filter_energy: "Energía & Clima",
+        filter_nature: "Naturaleza",
+        filter_society: "Sociedad & Ciencia",
+
+        card_i1_title: "Predicción Climática Avanzada",
+        card_i1_body: "Sistemas neuronales analizan variables atmosféricas para anticipar anomalías y desastres severos hasta con 10 días de anticipación, permitiendo mitigar riesgos operativos de infraestructura.",
+        card_i2_title: "Redes Eléctricas Inteligentes",
+        card_i2_body: "Algoritmos predictivos balancean en tiempo real la oferta cambiante de energías de origen eólico y solar, optimizando la distribución de la red y evitando el respaldo ineficiente de plantas fósiles.",
+        card_i3_title: "Agricultura de Precisión",
+        card_i3_body: "Drones de visión térmica y computación visual mapean la hidratación de cultivos planta por planta. Esto reduce drásticamente el desperdicio de agua y químicos para fertilizar, optimizando recursos.",
+        card_i4_title: "Monitoreo de Biodiversidad",
+        card_i4_body: "Sensores acústicos de bosques y selvas detectan en tiempo real la salud de biomas de difícil acceso. Filtran frecuencias de motosierras ilegales e incendios incipientes antes de que escalen.",
+        card_i5_title: "Descubrimiento de Materiales",
+        card_i5_body: "Modelos de IA simulan y filtran millones de compuestos moleculares químicos para descubrir baterías de estado sólido y paneles solares más eficientes en días, acelerando la transición.",
+        card_i6_title: "Equidad e Inclusión Digital",
+        card_i6_body: "Procesadores de visión artificial detectan patologías complejas directamente en clínicas remotas de bajos recursos, reduciendo la brecha de atención y democratizando diagnósticos de calidad.",
+
+        cost_pill: "La Realidad de la Carga Computacional",
+        cost_title: "Bajo la interfaz reside la infraestructura física.",
+        cost_body: "AI no vive en una nube inmaterial. Las inferencias recurrentes consumen megavatios, millones de litros de agua dulce para enfriar racks de silicio e imponen una huella de carbono oculta en el hardware.",
+
+        calc_header: "Calculadora de Huella AI",
+        calc_sub: "Ajusta tus comportamientos diarios para calcular la huella ecológica mensual aproximada.",
+        calc_s1_label: "Consultas de Texto Diarias (LLM)",
+        calc_zero: "0 consultas",
+        calc_s1_max: "100 consultas / día",
+        calc_s2_label: "Imágenes de IA Diarias (Generación)",
+        calc_zero_img: "0 imágenes",
+        calc_s2_max: "30 imágenes / día",
+        calc_grid_label: "Origen de la Red de Servidores",
+        calc_clean: "Red Limpia (Hidro/Solar)",
+        calc_standard: "Red Estándar (Fósil)",
+        calc_output_title: "Impacto Mensual Estimado",
+        calc_co2: "Equivalente CO2",
+        calc_water: "Consumo de Agua",
+
+        bars_title: "Intensidad de Recurso por Operación AI",
+        bar_1: "Entrenamiento Computacional Inicial",
+        bar_2: "Inferencia e Interacciones del Usuario",
+        bar_3: "Enfriamiento por Evaporación (Agua Dulce)",
+        bar_4: "Ciclo de Hardware y Desechos Electrónicos",
+        
+        intensity_details_title: "¿Qué significan estas métricas de intensidad?",
+        desc_label_1: "Entrenamiento Computacional Inicial:",
+        desc_body_1: "Representa la energía para estructurar modelos base (foundation models). Puede tomar semanas consumiendo electricidad equivalente a miles de hogares.",
+        desc_label_2: "Inferencia (Ejecución):",
+        desc_body_2: "Una sola consulta de LLM utiliza una fracción minúscula de energía, pero miles de millones de interacciones diarias escaladas en producción eclipsan rápidamente el coste de entrenamiento.",
+        desc_label_3: "Enfriamiento por Evaporación (WUE):",
+        desc_body_3: "Los data centers dependen de evaporar agua dulce para regular la temperatura. En regiones con sequías o alto estrés hídrico, compite con necesidades agrícolas o de consumo hídrico de comunidades.",
+        desc_label_4: "Ciclo de Hardware (Embodied Carbon):",
+        desc_body_4: "El carbono incorporado derivado de la minería de tierras raras, procesamiento químico en microchips de silicio y la obsolescencia que exige recambio constante del hardware cada 3-5 años.",
+        intensity_source_label: "Fuente de datos de intensidad:",
+
+        manifesto_text: '"No nos preguntamos si debemos involucrarnos con el ecosistema de IA y sostenibilidad. La pregunta clave es <span class="italic text-cohere-coral font-serif">cómo</span>, bajo qué límites, y con <span class="italic text-cohere-coral font-serif">qué nivel de responsabilidad humana</span> lo haremos."',
+        manifesto_attr: "— From Oxford Saïd Business School",
+
+        green_pill: "Gobernanza de Cómputo Limpio",
+        green_title: "Green AI es lograr la excelencia con eficiencia.",
+        green_body: "Lograr la misma sofisticación e inteligencia a una fracción del costo ambiental. Cambiar el enfoque de fuerza bruta por optimización de recursos, hardware y geolocalización.",
+
+        p1_title: "Modelos Parsimoniosos",
+        p1_body: "Entrenar arquitecturas más pequeñas y especializadas para tareas específicas en lugar de utilizar modelos masivos de lenguaje generalistas para resolver requerimientos sencillos.",
+        p2_title: "Hardware Adaptado",
+        p2_body: "Emplear aceleradores de última generación diseñados para tensores (NPUs/TPUs) que disminuyen la disipación térmica operativa del procesamiento local y de nube.",
+        p3_title: "Geolocalización de Carga",
+        p3_body: "Redireccionar de forma automática entrenamientos no urgentes a zonas geográficas servidas por fuentes de energía renovables constantes como la hidroeléctrica.",
+        p4_title: "Compresión Algorítmica",
+        p4_body: "Implementar de forma generalizada procesos de destilación, poda y cuantización de redes neuronales redundantes para aligerar la ejecución de los pesos de cómputo.",
+        p5_title: "Métricas de Rendimiento",
+        p5_body: "Auditar proveedores mediante indicadores del ciclo de vida útil del hardware, consumo hídrico real (WUE) y eficiencia energética (PUE) en auditorías internas de gobernanza.",
+        p6_title: "Human-in-the-Loop",
+        p6_body: "Asignar responsabilidades claras a equipos interdisciplinarios encargados de supervisar los sesgos, la equidad del entrenamiento y la legitimidad social del modelo.",
+
+        act_pill: "Estrategias y Compromisos Reales",
+        act_title: "Acciones para el Liderazgo Sostenible de la IA",
+        act_body: "Selecciona las prácticas responsables que deseas incorporar en tu equipo. A partir de tus elecciones, nuestra herramienta compilará una propuesta estructurada para tu organización.",
+
+        cat1_title: "1. Hábitos Individuales y Consumo Intencional",
+        cat1_item1_bold: "Consultas Eficientes:",
+        cat1_item1_body: "Utilizar modelos compactos para tareas básicas de automatización de oficina en lugar de acudir a gigantes generalistas de gran huella.",
+        cat1_item2_bold: "Almacenamiento Local de Consultas:",
+        cat1_item2_body: "Guardar el contexto y el historial de consultas de IA para evitar recálculos redundantes en la nube.",
+        cat1_item3_bold: "Formación en Consumo de IA:",
+        cat1_item3_body: "Educar a los usuarios en que cada inferencia tiene un costo termodinámico, promoviendo el cómputo consciente.",
+
+        cat2_title: "2. Optimización para Equipos de Ingeniería Sistemas",
+        cat2_item1_bold: "Computación Consciente del Carbono:",
+        cat2_item1_body: "Programar procesos batch de entrenamiento pesado solo cuando el grid local informe picos de producción solar o eólica.",
+        cat2_item2_bold: "Geocercas de Cómputo Limpio:",
+        cat2_item2_body: "Mudar infraestructuras y contenedores de backend de IA a regiones con grids de baja emisión de carbono.",
+        cat2_item3_bold: "Estándares de Compresión:",
+        cat2_item3_body: "Exigir procesos de compresión en todos los endpoints e interfaces de inferencias para reducir transferencias.",
+        cat2_item4_bold: "Auditoría Ambiental de Servidores:",
+        cat2_item4_body: "Exigir a los proveedores métricas auditadas de efectividad energética (PUE) e hídrica (WUE).",
+
+        cat3_title: "3. Gobernanza, Ética y Responsabilidad Organizacional",
+        cat3_item1_bold: "Evaluaciones de Impacto Previas:",
+        cat3_item1_body: "Generar dictámenes interdisciplinarios que evalúen el impacto de IA de alto riesgo antes de su salida a producción.",
+        cat3_item2_bold: "Auditorías Contra Sesgos:",
+        cat3_item2_body: "Implementar de forma mandatoria procesos de mitigación y monitoreo estadístico para evitar la discriminación matemática.",
+        cat3_item3_bold: "Sourcing Digital Ético:",
+        cat3_item3_body: "Monitorear y auditar la salud psicológica y compensación justa para los profesionales humanos que procesan, filtran y moderan datasets.",
+        cat3_item4_bold: "Mapeo de Supervisión Humana:",
+        cat3_item4_body: "Impedir que decisiones críticas y de alto impacto recaigan exclusivamente en automatizaciones desatendidas.",
+
+        prop_title: "Generador de Propuesta",
+        prop_desc: "Marca las acciones estratégicas de la izquierda para compilar en tiempo real un borrador formal de propuesta estratégica.",
+        prop_btn: "Copiar Borrador de Propuesta",
+        tona_role: "Project Portfolio Analyst & User Experience Designer",
+        tona_btn: "Conectar en LinkedIn",
+        tona_bio: "Analista estratégico de portafolio de proyectos y diseñador de UX con experiencia en optimización de flujos de trabajo y plataformas digitales. Enfocado en la intersección de análisis impulsado por IA, gobernanza de proyectos y diseño centrado en el humano para transformar datos complejos en sistemas intuitivos. Viajero por pasión. Conectar en LinkedIn.",
+        footer_disc: "Contenido compilado para fines educativos para promover la cultura de IA sostenible y el consumo responsable de recursos.",
+        prop_placeholder: "Selecciona las acciones correspondientes a tus objetivos organizacionales para estructurar de manera automatizada tu borrador de propuesta.",
+        modal_close_btn: "Entendido"
+      },
+      en: {
+        nav_reality: "The Reality",
+        nav_potential: "Potential",
+        nav_cost: "The Cost",
+        nav_solutions: "Solutions",
+        nav_act: "Act Now",
+        nav_btn: "Query Calculator",
+        hero_pill: "Responsible Technology for a Living Planet",
+        hero_sub: "Every artificial intelligence query carries a physical footprint. Every algorithmic decision imposes an ecological consequence. The intersection of AI and sustainability represents the defining strategic leadership challenge of our era.",
+        hero_cta_1: "Explore the Story ↓",
+        hero_cta_2: "Leader Action Plan",
+        scroll_continue: "Scroll to continue",
+
+        twin_pill: "Two forces. One shared reality.",
+        twin_title: "AI and sustainability are not separate agendas.",
+        twin_body: "They are twin forces shaping our operating future. The key complexity lies in how they strategically overlap and how we manage their friction-points.",
+        twin_card1_title: "AI for Sustainability",
+        twin_card1_body: "The proactive use and explicit application of machine learning to tackle ecological hazards: balancing smart energy grids, forecasting extreme weather patterns, protecting wild biomes, and discovering next-generation carbon-free hardware.",
+        twin_card1_tag: "Restorative Architectures (See Details)",
+        twin_card2_title: "Sustainable AI",
+        twin_card2_body: "Developing and serving model weights while actively reducing their computational overhead. Includes optimization of models (Green AI), hosting nodes in clean regions, auditing server water usage, and circular hardware lifecycles.",
+        twin_card2_tag: "Infrastructure Governance (See Details)",
+
+        source_select_label: "Source Evolution Data:",
+        stats_pill: "Key Industry Indicators",
+        stats_title: "The massive footprint of scaling up.",
+        stats_body: "The massive growth of servers and LLM interaction loads challenges our energy grids. These numbers expose the physical realities hiding beneath the cloud.",
+        stats_s1_tag: "Server Power Demand Growth",
+        stats_s2_tag: "Renewable Energy Share",
+        stats_s3_tag: "Query Carbon Overhead",
+
+        impact_pill: "Areas of Sustainable Value",
+        impact_title: "Targeted fields where AI catalyzes ecological progress.",
+        impact_body: "When digital systems are directed to preserve resources, they act as active catalysts accelerating global climate and societal governance objectives.",
+        filter_all: "All",
+        filter_energy: "Energy & Climate",
+        filter_nature: "Nature",
+        filter_society: "Society & Science",
+
+        card_i1_title: "Advanced Weather Modeling",
+        card_i1_body: "Neural network topologies filter atmosphere dynamics to forecast severities up to 10 days in advance, shielding physical infrastructure targets from disaster.",
+        card_i2_title: "Smarter Power Grids",
+        card_i2_body: "Predictive models balance eolian and solar supplies in real-time, matching load flows and minimizing reliance on auxiliary fossil-fuel thermal plants.",
+        card_i3_title: "High-Precision Farming",
+        card_i3_body: "Computer vision and multispectral imaging track hydration patterns index-by-crop. Reduces water wastage and minimizes chemical applications.",
+        card_i4_title: "Acoustic Forest Guardians",
+        card_i4_body: "Active neural listening arrays parse acoustic layers in forests, detecting illegal chainsaws or fires before they scale past recovery thresholds.",
+        card_i5_title: "Accelerated Chemistry Research",
+        card_i5_body: "Generative material engines evaluate chemistry datasets, synthesizing state-of-the-art solid-state battery compositions and organic solar targets.",
+        card_i6_title: "Equity and Health Inclusion",
+        card_i6_body: "Edge computer vision tools evaluate complex pathologies in under-resourced rural clinics, matching urban specialist accuracy to democratize care.",
+
+        cost_pill: "The Physical Weight of Data",
+        cost_title: "Real infrastructure breathes behind the clean glass interface.",
+        cost_body: "Artificial intelligence doesn't float in an immaterial ether. Millions of query loads burn through megawatts, evaporate cooling water, and generate toxic e-waste streams.",
+
+        calc_header: "AI Footprint Calculator",
+        calc_sub: "Adjust your daily usage numbers below to estimate your monthly ecological footprint.",
+        calc_s1_label: "Daily Text Queries (LLM)",
+        calc_zero: "0 queries",
+        calc_s1_max: "100 queries / day",
+        calc_s2_label: "Daily Generative Images",
+        calc_zero_img: "0 images",
+        calc_s2_max: "30 images / day",
+        calc_grid_label: "Cloud Grid Environment",
+        calc_clean: "Clean Grid (Hydro/Solar)",
+        calc_standard: "Standard Grid (Fossil-Fuel)",
+        calc_output_title: "Estimated Monthly Footprint",
+        calc_co2: "CO2 Equivalent",
+        calc_water: "Freshwater Evaporated",
+
+        bars_title: "Resource Intensity of AI Operations",
+        bar_1: "Foundational Model Training Cycles",
+        bar_2: "User Inference and Interaction Loads",
+        bar_3: "Water Evaporation for Server Racks",
+        bar_4: "Hardware Supply Chain and E-Waste",
+        
+        intensity_details_title: "What do these intensity metrics represent?",
+        desc_label_1: "Foundational Model Training:",
+        desc_body_1: "Represents the heavy electrical loading required to structure foundational parameters over weeks of raw hyperparameter compilation.",
+        desc_label_2: "Inference & User Interactions:",
+        desc_body_2: "Single query outputs are tiny, but billions of daily global inferences quickly compound to exceed foundational training loads.",
+        desc_label_3: "Evaporative Cooling (Water Usage Effectiveness):",
+        desc_body_3: "Thermal regulation depends heavily on fresh cooling water evaporation, placing severe strain on local dry biomes and community supplies.",
+        desc_label_4: "Hardware Life Cycle & Waste (Embodied Carbon):",
+        desc_body_4: "The comprehensive ecological overhead of rare earth mining, wafer manufacturing, shipping logistics and rapid obsolete e-waste cycles.",
+        intensity_source_label: "Intensity resource data source:",
+
+        manifesto_text: '"We do not ask whether we should engage with the intersection of AI and sustainability. The real challenge is <span class="italic text-cohere-coral font-serif">how</span>, under what boundaries, and with <span class="italic text-cohere-coral font-serif">what degree of human responsibility</span> we lead."',
+        manifesto_attr: "— From Oxford Saïd Business School",
+
+        green_pill: "Clean Computational Governance",
+        green_title: "Green AI represents a shift towards optimized performance.",
+        green_body: "Meeting the same algorithmic expectations at a fraction of the raw resource overhead. Moving away from brute computing force towards parsimony.",
+
+        p1_title: "Parsimonious Pipelines",
+        p1_body: "Deploying task-specific, distilled models to address office tasks, preventing reliance on high-parameter generalist giants.",
+        p2_title: "Optimized Architectures",
+        p2_body: "Leveraging custom tensor processing architectures (NPUs/TPUs) to lower the thermal dissipation footprint of active loops.",
+        p3_title: "Carbon-Aware Scheduling",
+        p3_body: "Shifting computational task windows to regional grid hours saturated with solar or hydroelectric surpluses.",
+        p4_title: "Model Compression",
+        p4_body: "Systematizing algorithmic quantization, weight pruning, and compression to lower the bytes processed per inference.",
+        p5_title: "Performance Audits",
+        p5_body: "Auditing data partners using strict Power Usage Effectiveness (PUE) and Water Usage Effectiveness (WUE) standards.",
+        p6_title: "Human Oversight Checkpoint",
+        p6_body: "Instituting dedicated oversight desks to monitor validation metrics, fairness parameters, and system behaviors.",
+
+        act_pill: "Strategic Actions and Declarations",
+        act_title: "Commitments for Future-Proof AI Leadership",
+        act_body: "Select the professional habits and governance steps you aim to apply. Our interactive engine will compile a formal strategic roadmap draft for your review.",
+
+        cat1_title: "1. Individual Habits & Intentional Consumption",
+        cat1_item1_bold: "Efficient Queries:",
+        cat1_item1_body: "Directing routine office requests to parsimonious models instead of utilizing heavy parameters for basic editing.",
+        cat1_item2_bold: "Local Context Caching:",
+        cat1_item2_body: "Saving context outputs and queries locally to prevent looping redundant computation chains on cloud servers.",
+        cat1_item3_bold: "Digital Literacy Drives:",
+        cat1_item3_body: "Fostering awareness that every computing block translates directly to water evaporation and energy grids.",
+
+        cat2_title: "2. Engineering Systems & Code Architecture",
+        cat2_item1_bold: "Carbon-Aware Schedulers:",
+        cat2_item1_body: "Scheduling high-resource training cycles strictly during regional grid renewable energy surplus spikes.",
+        cat2_item2_bold: "Regional Grid Geofencing:",
+        cat2_item2_body: "Hosting server containers and datasets in geographic locations powered by low-carbon energy grids.",
+        cat2_item3_bold: "Downscaling Standards:",
+        cat2_item3_body: "Mandating model weight quantization and compression as non-negotiable checks before product launch.",
+        cat2_item4_bold: "Vendor Carbon Audits:",
+        cat2_item4_body: "Requiring verified PUE and WUE metric compliance checklists inside cloud infrastructure contract reviews.",
+
+        cat3_title: "3. Organizational Governance & AI Policy",
+        cat3_item1_bold: "Pre-Launch Impact Checks:",
+        cat3_item1_body: "Instituting comprehensive resource audits and risk reviews prior to scaling new machine learning endpoints.",
+        cat3_item2_bold: "Fairness Validation Loops:",
+        cat3_item2_body: "Auditing production outputs to eliminate demographic disparities and historical dataset biases.",
+        cat3_item3_bold: "Ethical Sourcing Checklists:",
+        cat3_item3_body: "Securing transparent, safe working standards and fair wages for human data labelling and safety moderation workers.",
+        cat3_item4_bold: "Human-in-the-Loop Mapping:",
+        cat3_item4_body: "Securing human veto paths on sensitive endpoints, preventing desensitized algorithmic decision isolation.",
+
+        prop_title: "Proposal Blueprint",
+        prop_desc: "Select action checkboxes on the left to instantly write a customized corporate proposal draft.",
+        prop_btn: "Copy Proposal Blueprint",
+        tona_role: "Project Portfolio Analyst & User Experience Designer",
+        tona_btn: "Connect on LinkedIn",
+        tona_bio: "A strategic Project Portfolio Analyst and UX Designer with experience optimizing workflows and digital platforms. Focused on the intersection of AI-driven analytics, project governance, and human-centered design to transform complex data into intuitive systems. Traveler by passion. Connect on LinkedIn.",
+        footer_disc: "Compiled for educational and advocacy purposes to foster sustainable computing cultures and responsible data leadership.",
+        prop_placeholder: "Select target operational commitments from the dashboard on the left to auto-generate your strategic corporate proposal draft.",
+        modal_close_btn: "Understood"
+      }
+    };
+
+    // Application state
+    let activeLanguage = 'es';
+    let isCleanGridSetting = true;
+    let activeSourceDataset = '2025';
+
+    // Mobile Drawer Systems
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('flex');
+      const isHidden = mobileMenu.classList.contains('hidden');
+      menuIcon.setAttribute('data-lucide', isHidden ? 'menu' : 'x');
+      lucide.createIcons();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        menuIcon.setAttribute('data-lucide', 'menu');
+        lucide.createIcons();
+      });
+    });
+
+    // Language Switcher Function
+    function toggleLanguage() {
+      activeLanguage = activeLanguage === 'es' ? 'en' : 'es';
+      setLanguage(activeLanguage);
+    }
+
+    function setLanguage(lang) {
+      activeLanguage = lang;
+      
+      // Update toggle button labels
+      document.getElementById('current-lang-label').innerText = lang.toUpperCase();
+      document.getElementById('mobile-lang-label').innerText = lang.toUpperCase();
+
+      // Translate static UI blocks
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          element.innerHTML = translations[lang][key];
+        }
+      });
+
+      // Specific updates for bio text and footer description
+      document.getElementById('tona-bio-text').innerText = translations[lang]['tona_bio'];
+      document.getElementById('footer-disc-text').innerText = translations[lang]['footer_disc'];
+
+      // Redraw visual structures
+      calculateFootprint();
+      updateActionRoadmap();
+      updateMetricsUI();
+    }
+
+    // Theme Switcher System (Now defaults to Light, ready to toggle to Dark)
+    function toggleDarkMode() {
+      const htmlElement = document.documentElement;
+      htmlElement.classList.toggle('dark');
+      htmlElement.classList.toggle('light');
+      
+      const isDark = htmlElement.classList.contains('dark');
+      const iconName = isDark ? 'sun' : 'moon';
+      
+      document.getElementById('theme-icon').setAttribute('data-lucide', iconName);
+      document.getElementById('mobile-theme-icon').setAttribute('data-lucide', iconName);
+      
+      lucide.createIcons();
+    }
+
+    // Active Navigation scrollspy
+    const sections = document.querySelectorAll('section');
+    const navAnchors = document.querySelectorAll('.nav-anchor');
+
+    window.addEventListener('scroll', () => {
+      let currentSection = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop;
+        if (window.scrollY >= (top - 140)) {
+          currentSection = sec.getAttribute('id');
+        }
+      });
+
+      navAnchors.forEach(anchor => {
+        anchor.classList.remove('nav-link-active');
+        if (anchor.getAttribute('href') === `#${currentSection}`) {
+          anchor.classList.add('nav-link-active');
+        }
+      });
+    });
+
+    // Filtering Cards
+    function filterImpact(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active-filter', 'bg-cohere-coral', 'text-white');
+        btn.classList.add('bg-cohere-clay', 'dark:bg-[#111111]', 'text-cohere-charcoal', 'dark:text-cohere-clay', 'border-cohere-border', 'dark:border-[#2C2C28]');
+      });
+
+      let targetId = 'filter-' + category;
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active-filter', 'bg-cohere-coral', 'text-white');
+        target.classList.remove('bg-cohere-clay', 'dark:bg-[#111111]', 'text-cohere-charcoal', 'dark:text-cohere-clay');
+      }
+
+      document.querySelectorAll('.impact-card').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Source controller (Dynamic metrics updates)
+    function setSourceDataset(year) {
+      activeSourceDataset = year;
+      
+      const btn2025 = document.getElementById('source-btn-2025');
+      const btn2026 = document.getElementById('source-btn-2026');
+      
+      if (year === '2025') {
+        btn2025.className = "px-2.5 py-1 text-[10px] font-bold uppercase transition-all bg-cohere-coral text-white";
+        btn2026.className = "px-2.5 py-1 text-[10px] font-bold uppercase transition-all text-cohere-muted hover:text-cohere-charcoal dark:text-gray-400 dark:hover:text-white";
+      } else {
+        btn2026.className = "px-2.5 py-1 text-[10px] font-bold uppercase transition-all bg-cohere-coral text-white";
+        btn2025.className = "px-2.5 py-1 text-[10px] font-bold uppercase transition-all text-cohere-muted hover:text-cohere-charcoal dark:text-gray-400 dark:hover:text-white";
+      }
+
+      updateMetricsUI();
+    }
+
+    function updateMetricsUI() {
+      const db = metricsData[activeSourceDataset];
+      
+      // Update primary industry cards
+      document.getElementById('stat-num-1').innerText = db.num1;
+      document.getElementById('stat-num-2').innerText = db.num2;
+      document.getElementById('stat-num-3').innerText = db.num3;
+
+      document.getElementById('stat-body-1').innerText = activeLanguage === 'es' ? db.body1 : db.body1_en;
+      document.getElementById('stat-body-2').innerText = activeLanguage === 'es' ? db.body2 : db.body2_en;
+      document.getElementById('stat-body-3').innerText = activeLanguage === 'es' ? db.body3 : db.body3_en;
+
+      document.getElementById('stat-source-1').innerText = activeLanguage === 'es' ? db.source1 : db.source1_en;
+      document.getElementById('stat-source-2').innerText = activeLanguage === 'es' ? db.source2 : db.source2_en;
+      document.getElementById('stat-source-3').innerText = activeLanguage === 'es' ? db.source3 : db.source3_en;
+
+      // Update Resource Intensity explanation source and bars
+      document.getElementById('intensity-source-tag').innerText = activeLanguage === 'es' ? db.intensitySource : db.intensitySource_en;
+      
+      document.getElementById('bar-val-1').innerText = activeLanguage === 'es' ? db.intensityBars.val1 : db.intensityBars.val1_en;
+      document.getElementById('bar-val-2').innerText = activeLanguage === 'es' ? db.intensityBars.val2 : db.intensityBars.val2_en;
+      document.getElementById('bar-val-3').innerText = activeLanguage === 'es' ? db.intensityBars.val3 : db.intensityBars.val3_en;
+      document.getElementById('bar-val-4').innerText = activeLanguage === 'es' ? db.intensityBars.val4 : db.intensityBars.val4_en;
+
+      document.getElementById('bar-fill-1').style.width = db.intensityBars.fill1;
+      document.getElementById('bar-fill-2').style.width = db.intensityBars.fill2;
+      document.getElementById('bar-fill-3').style.width = db.intensityBars.fill3;
+      document.getElementById('bar-fill-4').style.width = db.intensityBars.fill4;
+    }
+
+    // Footprint Calculator Logics
+    function setGridType(type) {
+      const cleanBtn = document.getElementById('grid-clean');
+      const standardBtn = document.getElementById('grid-standard');
+      
+      if (type === 'clean') {
+        isCleanGridSetting = true;
+        cleanBtn.className = "grid-btn border border-cohere-coral bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral text-xs py-2 font-bold uppercase tracking-wider transition-all";
+        standardBtn.className = "grid-btn border border-cohere-border dark:border-[#2C2C28] text-cohere-muted dark:text-cohere-dark text-xs py-2 font-bold uppercase tracking-wider transition-all";
+      } else {
+        isCleanGridSetting = false;
+        standardBtn.className = "grid-btn border border-cohere-coral bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral text-xs py-2 font-bold uppercase tracking-wider transition-all";
+        cleanBtn.className = "grid-btn border border-cohere-border dark:border-[#2C2C28] text-cohere-muted dark:text-cohere-dark text-xs py-2 font-bold uppercase tracking-wider transition-all";
+      }
+      calculateFootprint();
+    }
+
+    function calculateFootprint() {
+      const gptCount = parseInt(document.getElementById('gpt-queries').value);
+      const imgCount = parseInt(document.getElementById('img-queries').value);
+
+      document.getElementById('gpt-queries-val').innerText = `${gptCount} / ${activeLanguage === 'es' ? 'día' : 'day'}`;
+      document.getElementById('img-queries-val').innerText = `${imgCount} / ${activeLanguage === 'es' ? 'día' : 'day'}`;
+
+      // Mathematical calculations based on current documentation (Text approx 0.0024 kWh, Image approx 0.0185 kWh)
+      const dailyEnergyKwh = (gptCount * 0.0024) + (imgCount * 0.0185);
+      const monthlyEnergyKwh = dailyEnergyKwh * 30.5;
+
+      const emissionFactor = isCleanGridSetting ? 110 : 450; 
+      const co2Grams = monthlyEnergyKwh * emissionFactor;
+      const co2Kg = co2Grams / 1000;
+
+      const waterLiters = monthlyEnergyKwh * 4.5;
+
+      document.getElementById('carbon-result').innerText = `${co2Kg.toFixed(2)} kg`;
+      document.getElementById('water-result').innerText = `${waterLiters.toFixed(1)} L`;
+
+      const electricKettles = Math.round(monthlyEnergyKwh / 0.12); 
+      if (activeLanguage === 'es') {
+        document.getElementById('footprint-equivalent').innerText = `Equivale a hervir una tetera eléctrica aproximadamente ${electricKettles} veces.`;
+      } else {
+        document.getElementById('footprint-equivalent').innerText = `Equivalent to boiling a typical kitchen electric kettle approximately ${electricKettles} times.`;
+      }
+    }
+
+    // Dynamic Roadmapping Proposal Engine
+    function updateActionRoadmap() {
+      const checkboxes = document.querySelectorAll('.custom-checkbox:checked');
+      const totalChecked = checkboxes.length;
+      document.getElementById('selections-badge').innerText = `${totalChecked} ${activeLanguage === 'es' ? 'seleccionados' : 'selected'}`;
+
+      const outputBox = document.getElementById('proposal-output');
+      
+      if (totalChecked === 0) {
+        outputBox.innerText = translations[activeLanguage]['prop_placeholder'];
+        outputBox.className = "p-4 text-[11px] font-mono leading-relaxed h-[200px] overflow-y-auto whitespace-pre-wrap text-cohere-muted dark:text-gray-400 bg-cohere-clay dark:bg-[#111111] border border-cohere-border dark:border-[#2C2C28]";
+        return;
+      }
+
+      outputBox.className = "p-4 text-[11px] font-mono leading-relaxed h-[200px] overflow-y-auto whitespace-pre-wrap text-cohere-charcoal dark:text-cohere-clay bg-cohere-clay dark:bg-[#111111] border border-cohere-border dark:border-[#2C2C28]";
+
+      let blueprintText = "";
+      if (activeLanguage === 'es') {
+        blueprintText += `PROPUESTA DE COMPROMISO DE IA SOSTENIBLE\n`;
+        blueprintText += `==============================================\n`;
+        blueprintText += `Identificador Técnico: Re: 080595\n`;
+        blueprintText += `Diseño Estratégico Organizacional\n`;
+        blueprintText += `Fecha de Creación: ${new Date().toLocaleDateString()}\n`;
+        blueprintText += `----------------------------------------------\n\n`;
+        blueprintText += `Nos proponemos diseñar, auditar y ejecutar nuestros sistemas computacionales de IA bajo los siguientes estándares de sustentabilidad seleccionados:\n\n`;
+
+        checkboxes.forEach((cb, index) => {
+          const desc = cb.getAttribute('data-roadmap-es');
+          blueprintText += `[Compromiso #${index + 1}] ${desc}\n\n`;
+        });
+
+        blueprintText += `----------------------------------------------\n`;
+        blueprintText += `Diseño de gobernanza estructurado por Tona Castaneda.\n`;
+        blueprintText += `Project Portfolio Analyst & UX Designer\n`;
+        blueprintText += `Para conectar e iniciar colaboración: www.linkedin.com/in/tona-castaneda`;
+      } else {
+        blueprintText += `SUSTAINABLE AI COMMITMENT PROPOSAL\n`;
+        blueprintText += `==============================================\n`;
+        blueprintText += `Technical Identifier: Re: 080595\n`;
+        blueprintText += `Organizational Strategic Design\n`;
+        blueprintText += `Creation Date: ${new Date().toLocaleDateString()}\n`;
+        blueprintText += `----------------------------------------------\n\n`;
+        blueprintText += `We commit to design, audit, and run our algorithmic intelligence systems under the following target guidelines:\n\n`;
+
+        checkboxes.forEach((cb, index) => {
+          const desc = cb.getAttribute('data-roadmap-en');
+          blueprintText += `[Commitment #${index + 1}] ${desc}\n\n`;
+        });
+
+        blueprintText += `----------------------------------------------\n`;
+        blueprintText += `Governance framework structured by Tona Castaneda.\n`;
+        blueprintText += `Project Portfolio Analyst & UX Designer\n`;
+        blueprintText += `Connect for partnerships and advisory: www.linkedin.com/in/tona-castaneda`;
+      }
+
+      outputBox.innerText = blueprintText;
+    }
+
+    // Clipboard API handling with strict iframe fallback structures
+    function copyActionProposal() {
+      const checkboxes = document.querySelectorAll('.custom-checkbox:checked');
+      const btn = document.getElementById('copy-proposal-btn');
+      const oldText = btn.innerHTML;
+
+      if (checkboxes.length === 0) {
+        if (activeLanguage === 'es') {
+          btn.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4"></i> SELECCIONA UNA ACCIÓN`;
+        } else {
+          btn.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4"></i> SELECT AN ACTION`;
+        }
+        btn.style.backgroundColor = "#D57E6A"; 
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = oldText;
+          btn.style.backgroundColor = "";
+          lucide.createIcons();
+        }, 2000);
+        return;
+      }
+
+      const copyText = document.getElementById('proposal-output').innerText;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = copyText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      if (activeLanguage === 'es') {
+        btn.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i> PROPUESTA COPIADA`;
+      } else {
+        btn.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i> PROPOSAL COPIED`;
+      }
+      btn.style.backgroundColor = "#E06D53";
+      lucide.createIcons();
+      setTimeout(() => {
+        btn.innerHTML = oldText;
+        btn.style.backgroundColor = "";
+        lucide.createIcons();
+      }, 2000);
+    }
+
+    // Modal Manager Logic (Twin Forces popup details pulled from course doc)
+    function openExplainerModal(topic) {
+      const modal = document.getElementById('explainer-modal');
+      const container = document.getElementById('modal-body-content');
+      
+      let htmlContent = '';
+      
+      if (topic === 'restorative') {
+        if (activeLanguage === 'es') {
+          htmlContent = `
+            <div class="flex items-center gap-3 border-b border-cohere-border dark:border-[#2C2C28] pb-4">
+              <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center">
+                <i data-lucide="leaf" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-serif font-bold text-cohere-charcoal dark:text-white">Sistemas de Restauración</h3>
+                <span class="text-[9px] uppercase tracking-widest font-bold text-cohere-coral">IA para la Sostenibilidad</span>
+              </div>
+            </div>
+            
+            <p class="text-sm font-light text-cohere-muted dark:text-[#4A4742] leading-relaxed">
+              Consiste en la aplicación proactiva e intencionada del aprendizaje automático (Machine Learning) para resolver los retos socioambientales más urgentes de nuestra civilización.
+            </p>
+            
+            <div class="space-y-4 pt-2">
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">01.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Predicción Climática (Climate & Weather)</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Redes neuronales complejas (como GenCast de Google DeepMind) procesan décadas de datos para predecir catástrofes hasta 10 días antes, protegiendo infraestructura y cadenas de suministro críticas.
+                  </p>
+                </div>
+              </div>
+              
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">02.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Operación Balanceada de Grids Eléctricos</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Predice la oferta inconstante de energías limpias (eólica y solar) y picos de demanda local, evitando depender de centrales térmicas fósiles tradicionales para contingencias de balanceo.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">03.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Monitoreo Acústico de Biodiversidad</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Sensores acústicos de selvas que procesan patrones acústicos para mapear especies en tiempo real y alertar de inmediato sobre incendios o motosierras ilegales en zonas de difícil acceso.
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          htmlContent = `
+            <div class="flex items-center gap-3 border-b border-cohere-border dark:border-[#2C2C28] pb-4">
+              <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center">
+                <i data-lucide="leaf" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-serif font-bold text-cohere-charcoal dark:text-white">Restorative Architectures</h3>
+                <span class="text-[9px] uppercase tracking-widest font-bold text-cohere-coral">AI for Sustainability</span>
+              </div>
+            </div>
+            
+            <p class="text-sm font-light text-cohere-muted dark:text-[#4A4742] leading-relaxed">
+              The proactive use and explicit application of machine learning solutions to actively mitigate ecological hazards and accelerate net-zero objectives.
+            </p>
+            
+            <div class="space-y-4 pt-2">
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">01.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Climate & Weather Forecasting</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Deploying graph neural networks (e.g. Google DeepMind's GenCast) to predict severe storm cells and floods up to 10 days in advance, boosting community preparedness.
+                  </p>
+                </div>
+              </div>
+              
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">02.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Grid Optimization</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Balancing eolian and solar variables inside distribution nodes, matching operational loads without relying on high-emissions coal auxiliary stations.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">03.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Biodiversity & Eco-Acoustics</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Analyzing active remote listening streams in threatened rainforest structures to intercept chainsaws or track endangered biosystems instantly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      } else if (topic === 'governance') {
+        if (activeLanguage === 'es') {
+          htmlContent = `
+            <div class="flex items-center gap-3 border-b border-cohere-border dark:border-[#2C2C28] pb-4">
+              <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center">
+                <i data-lucide="cpu" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-serif font-bold text-cohere-charcoal dark:text-white">Gobernanza de Infraestructura</h3>
+                <span class="text-[9px] uppercase tracking-widest font-bold text-cohere-coral">Sustainable AI</span>
+              </div>
+            </div>
+            
+            <p class="text-sm font-light text-cohere-muted dark:text-[#4A4742] leading-relaxed">
+              Consiste en estructurar y diseñar el despliegue del software algorítmico minimizando de forma estricta su propio impacto ambiental en términos de energía, agua y hardware físico.
+            </p>
+            
+            <div class="space-y-4 pt-2">
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">01.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Algorítmicas de Green AI</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Tácticas de destilación, poda de pesos (pruning) y cuantización para reducir la carga de procesamiento (los bytes por inferencia) sin perder precisión predictiva.
+                  </p>
+                </div>
+              </div>
+              
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">02.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Programación Carbon-Aware</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Calendarización automática de entrenamientos pesados a horarios de excedentes de energía renovable en la red y traslado geográfico de contenedores a zonas de baja huella de carbono.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">03.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Ciclo de Vida y Auditorías (LCA)</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Gestión del impacto total de silicio y tierras raras de los chips. Exigencia contractual a proveedores de infraestructuras sobre métricas auditadas de efectividad energética (PUE) e hídrica (WUE).
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          htmlContent = `
+            <div class="flex items-center gap-3 border-b border-cohere-border dark:border-[#2C2C28] pb-4">
+              <div class="w-10 h-10 bg-cohere-coralLight dark:bg-[#3D2621] text-cohere-coral flex items-center justify-center">
+                <i data-lucide="cpu" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-serif font-bold text-cohere-charcoal dark:text-white">Infrastructure Governance</h3>
+                <span class="text-[9px] uppercase tracking-widest font-bold text-cohere-coral">Sustainable AI</span>
+              </div>
+            </div>
+            
+            <p class="text-sm font-light text-cohere-muted dark:text-[#4A4742] leading-relaxed">
+              Focuses strictly on deploying algorithmic solutions at scale while minimizing their energy consumption, fresh water footprint, and circular hardware lifecycles.
+            </p>
+            
+            <div class="space-y-4 pt-2">
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">01.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Green AI & Algorithmic Compression</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Systematizing distillation, pruning, and low-parameter weight quantization across active pipelines to reduce calculation bytes.
+                  </p>
+                </div>
+              </div>
+              
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">02.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Carbon-Aware Workload Schedulers</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Running complex training loops only during local grid clean solar or wind surplus hours or geofencing compute clusters in clean zones.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <span class="text-cohere-coral font-bold font-mono">03.</span>
+                <div>
+                  <h4 class="text-sm font-bold text-cohere-charcoal dark:text-white">Life Cycle Assessment (LCA)</h4>
+                  <p class="text-xs text-cohere-muted dark:text-gray-400 font-light mt-1">
+                    Measuring embodied carbon and silicon recycling parameters. Instituting hard verified PUE and WUE standards across cloud provider networks.
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      container.innerHTML = htmlContent;
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeExplainerModal() {
+      document.getElementById('explainer-modal').classList.add('hidden');
+    }
+
+    // Scroll reveal triggers
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Page Load Init
+    window.onload = function() {
+      // Default to Spanish
+      setLanguage('es');
+      // Set Default Theme State variables (Light defaults, theme toggler operational)
+      setSourceDataset('2025');
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
